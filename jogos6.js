@@ -77,7 +77,7 @@ function blob(cor) {
 }
 function faro(root, c) {
   const { A, L, p } = c;
-  const cfg = L.faro[p.jogoId], modo = cfg.modo, fome = c.fomeAlta(), en = c.lang === 'en';
+  const base = L.faro[p.jogoId], cfg = base.deEstado ? Object.assign({}, base, base.deEstado(c.st, base)) : base, modo = cfg.modo, fome = c.fomeAlta(), en = c.lang === 'en';
   const toque = matchMedia('(pointer: coarse)').matches;
   const T2 = (t) => c.sub(c.tr(t));
   return new Promise((resolve) => {

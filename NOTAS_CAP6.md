@@ -143,3 +143,27 @@ As duas rotas do começo ao fim e a batalha inteira, jogada pelo robô (10 morto
 ## O que falta
 - As mídias que não vieram: ver `PENDENCIAS_MIDIAS_CAP6.md`.
 - O link para o Capítulo VII no fim.
+
+## Versão 6.11 (12/12/2026): interatividade v6 e a cultura dos Grakh
+
+Feito com o Prompt Mestre de Interatividade v6 (decisões D23 a D28). Telas com agência: de 60–62% para 70–71% por rota. Avisos: 13 por rota.
+
+### O que entrou
+- `k8a` · o Gup na barriga (`gup21`, só com `gup` = ficar ou erguer): mão nas costas dele (fome +5) ou levantar.
+- `k8g` e `k8g2` · a mão da Hessa (`cabeca21`). `devolver` é cobrada em `k8p` ("Igual no fogo.").
+- `k8s` · o Gup agarra a perna (`gupperna`; agora a partir de `af.gup` ≥ 1). `voltar` ("KRONK VOLTAR.") e `dente` (só se `esc5 dente = presente`) levam aviso. Imagem do dente: `k8-gup-dente`.
+- `k8l2` (nova) · qual cheiro primeiro (`rastro`). O faro f7 lê `deEstado`: `pao` (ar 7, pão já cheirado), `fino` (fio do "quase Assobio" mais largo, 12 → 18), `vento` (ar 10). `jogos6.js` aceita `deEstado(st, base)` em qualquer faro.
+- `k8o3` · a frase torta da Hessa (`torta21`). O fim (`k8x`) continua sem escolha.
+- `k8v` · os que voltar (`volta21`, do momento). `k8v1` · o pote cinza (`pote21`, só com `laje = pote`; a graxa deixou de ser automática). `k8v2` · a mãe na cinza (`cinza21`, do momento). `k8v3` (nova) · a unha da Ikk (`ikkCabelo`, só com `af.ikk` ≥ 2).
+- Avisos tirados: `k3g` (os três) e `k8c` ("Dar a vez pra Hessa"). Avisos postos: `k8s`.
+- Chaves novas em `estadoFinal`: `promessaGup`, `cabeca21`, `cinza21`, `torta21`, `ikkCabelo`, `rastro`.
+
+### Os gestos dos Grakh (o peito é só de Laura e Simon)
+- **Afirmar força, respeitar:** bater o punho na areia (um Grakh) · bater o pé na areia, uma vez cada (o bando).
+- **Dar cheiro, pertencer:** esfregar o pulso no pescoço do outro (Hessa, Ikk, Gup). Cheirar o pescoço é ler; esfregar o pulso é deixar.
+- **Luto:** esfregar cinza do fogo morto no braço do vivo. Quem esfrega perdeu alguém.
+- O inimigo bate no peito com dois dedos (`k8l`, `k8n`, `k8u`): fica, para o contraste.
+- O id interno `peito` (resposta aos 7 anos) não mudou: as saves e o Cap. X leem `p7 = peito`. Só o texto mudou.
+
+### Contemplativos declarados (§5.5)
+- `k6a → k6b → k6c` (a guerra pelo cheiro aos 16) e `k8x` (o fim: "Pira esperar Kronk dizer. Kronk num dizer.").
