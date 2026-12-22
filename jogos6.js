@@ -19,10 +19,11 @@
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const BOT = () => !!window.__JOGO_BOT;
 const lerp = (a, b, t) => a + (b - a) * t;
+const LV = (u) => (window.AQV_LEVE ? window.AQV_LEVE(u) : u);   // a versão leve da imagem, só no celular
 
 // ------------------------------------------------------------------ peças comuns
 function fundo(root, img, extra = '') {
-  root.insertAdjacentHTML('beforeend', `<div class="j6-bg ${extra}" style="background-image:url('${img}')"></div><div class="j6-veu"></div>`);
+  root.insertAdjacentHTML('beforeend', `<div class="j6-bg ${extra}" style="background-image:url('${LV(img)}')"></div><div class="j6-veu"></div>`);
 }
 function painel(root) {
   root.insertAdjacentHTML('beforeend', '<div class="j6-texto" aria-live="polite"></div>');
@@ -105,8 +106,8 @@ function faro(root, c) {
     // escondido: o ar é contado (cada camada de cheiro gasta um; errar gasta dois)
     let ar = cfg.ar || 0, arEl = null, semArT = 0;
     if (cfg.ar) { arEl = document.createElement('div'); arEl.className = 'fr-ar'; root.appendChild(arEl); }
-    const desenhaAr = () => { if (!arEl) return; arEl.innerHTML = `<span>${en ? 'Breath' : 'Ar'}</span>` + Array.from({ length: cfg.ar }, (_, i) => `<i class="${i < ar ? 'on' : ''}"></i>`).join(''); arEl.classList.toggle('pouco', ar <= 2); };
-    const gastaAr = (n) => { if (!cfg.ar) return; ar = Math.max(0, ar - n); desenhaAr(); if (ar <= 0 && !semArT) semArT = performance.now(); };
+    const desenhaAr = () => { if (!arEl) return; arEl.innerHTML = `<span>${cfg.arRotulo ? c.esc(T2(cfg.arRotulo)) : en ? 'Breath' : 'Ar'}</span>` + Array.from({ length: cfg.ar }, (_, i) => `<i class="${i < ar ? 'on' : ''}"></i>`).join(''); arEl.classList.toggle('pouco', ar <= 2); };
+    const gastaAr = (n) => { if (!cfg.ar) return; ar = Math.max(0, ar - n); desenhaAr(); if (ar <= 0 && modo === 'cavar') fontes.forEach(desenhaTag); else if (ar <= 0 && !semArT) semArT = performance.now(); };
     desenhaAr();
     if (cfg.pergunta) perg.textContent = T2(cfg.pergunta); else perg.remove();
 
@@ -117,16 +118,24 @@ function faro(root, c) {
     fontes.forEach((f) => { f.notas = f.notas || [f.texto]; f.gold = conhece(f.cheiro) || conhece(f.lembraDe) ? blob('#ffd27a') : null; });
     const vento = cfg.vento === 'dir' ? 1 : cfg.vento === 'esq' ? -1 : .35;
     const parts = [];
-    const fx = (f) => { const t = performance.now() / 1000; return (f.ate[0] + (f.anda && !f.feito ? Math.sin(t * .5 + f.seed) * .04 : 0)) * W; };
-    const fy = (f) => { const t = performance.now() / 1000; return (f.ate[1] + (f.anda && !f.feito ? Math.cos(t * .41 + f.seed) * .03 : 0)) * H; };
+    const fx = (f) => { const t = performance.now() / 1000; return (f.ate[0] + (f.anda && !f.feito ? Math.sin(t * .5 + f.seed) * .04 : 0)) * IW + IX; };
+    const fy = (f) => { const t = performance.now() / 1000; return (f.ate[1] + (f.anda && !f.feito ? Math.cos(t * .41 + f.seed) * .03 : 0)) * IH + IY; };
     let rastro = null;
     const geraRastro = () => {
       const pts = [], N = 9, b = cfg.bicho || [.84, .6], o = cfg.inicio || [.1, .7];
-      for (let i = 0; i <= N; i++) { const t = i / N; pts.push({ x: (o[0] + (b[0] - o[0]) * t + (i && i < N ? Math.sin(t * 7 + rastro.seed) * .05 : 0)) * W, y: (o[1] + (b[1] - o[1]) * t + (i && i < N ? Math.cos(t * 5 + rastro.seed) * .05 : 0)) * H }); }
+      for (let i = 0; i <= N; i++) { const t = i / N; pts.push({ x: PX(o[0] + (b[0] - o[0]) * t + (i && i < N ? Math.sin(t * 7 + rastro.seed) * .05 : 0)), y: PY(o[1] + (b[1] - o[1]) * t + (i && i < N ? Math.cos(t * 5 + rastro.seed) * .05 : 0)) }); }
       return pts;
     };
+    // a imagem do faro: em pé, inteira numa faixa; as fontes de cheiro ficam em cima do que as solta
+    let IX = 0, IY = 0, IW = 0, IH = 0; const bgF = root.querySelector('.faro-bg'), PR = 16 / 9;
+    const quadroImg = () => {
+      if (H > W) { IH = Math.min(H * .5, W / 1.05); IW = IH * PR; IY = H * .24; const xs = fontes.filter((f) => !f.auto).map((f) => f.ate[0]).concat(cfg.bicho ? [cfg.bicho[0], cfg.inicio[0]] : []), mn = Math.min(...xs) - .07, mx = Math.max(...xs) + .07, need = W / Math.max(.3, mx - mn); if (IW > need) { IW = Math.max(W, need); IH = IW / PR; } IX = clamp(W / 2 - IW * (mn + mx) / 2, W - IW, 0); IY = H * .5 - IH / 2; }
+      else { const s = Math.max(W / PR, H); IH = Math.max(H, W / PR); IW = IH * PR; IX = (W - IW) / 2; IY = (H - IH) / 2; }
+      bgF.style.backgroundSize = IW + 'px ' + IH + 'px'; bgF.style.backgroundPosition = IX + 'px ' + IY + 'px'; bgF.style.backgroundRepeat = 'no-repeat';
+    };
+    const PX = (u) => IX + u * IW, PY = (u) => IY + u * IH;
     if (modo === 'rastro') rastro = { seed: 1, i: 0, k: 0, magro: false, pts: [] };
-    const tam = () => { const r = root.getBoundingClientRect(); W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); if (rastro) rastro.pts = geraRastro(); fontes.forEach(posTag); };
+    const tam = () => { const r = root.getBoundingClientRect(); W = r.width; H = r.height; quadroImg(); cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0); if (rastro) rastro.pts = geraRastro(); fontes.forEach(posTag); };
     c.gesto(root, 'nariz', 'faro');
 
     let last = performance.now(), tempo = 0, fim = false, iscas = 0, iscaT = 0, erros = 0, parado = 0, sniffT = 0, ensinouCamada = false;
@@ -134,13 +143,16 @@ function faro(root, c) {
     const termina = (res, ms = 1800) => { if (fim) return; fim = true; nariz.classList.add('fora'); root.classList.add('fr-fim'); setTimeout(() => { limpa(); resolve(res); }, BOT() ? 100 : ms); };
 
     // a etiqueta de cada cheiro: as notas que já vieram, e o botão da decisão
-    function posTag(f) { if (!f.el) return; const x = clamp(f.ate[0], .1, .9), y = f.ate[1]; f.el.style.left = (x * 100) + '%'; f.el.style.top = (y * 100) + '%'; f.el.classList.toggle('baixo', y < .3); }
+    function posTag(f) { if (!f.el) return; const x = clamp(PX(f.ate[0]) / W, .16, .84), y = PY(f.ate[1]) / H; f.el.style.left = (x * 100) + '%'; f.el.style.top = (y * 100) + '%'; f.el.classList.toggle('baixo', y < .3);
+      // celular deitado: em cima fica a pergunta e embaixo não cabe; a etiqueta sai pro lado do nariz
+      const deitado = H < 480 && W > H; f.el.classList.toggle('fr-ao-lado', deitado); f.el.classList.toggle('fr-esq', deitado && x > .55);
+      if (deitado) f.el.style.top = clamp(y * H, 205, H - 70) + 'px'; }
     function desenhaTag(f) {
       if (!f.el) { f.el = document.createElement('div'); f.el.className = 'fr-tag'; tags.appendChild(f.el); posTag(f); requestAnimationFrame(() => f.el.classList.add('on')); }
       const notas = f.notas.slice(0, f.nv).map((t, i) => { const s = T2(t), barr = /^§/.test(s); return `<li class="${i === f.nv - 1 ? 'nova' : ''} ${barr ? 'barr' : ''}">${c.esc(s.replace(/^§\s*/, ''))}</li>`; }).join('');
       const falta = f.notas.length - f.nv;
       let botao = '';
-      if (f.feito && !f.errado && !fim && !f.usado) {
+      if ((f.feito || (modo === 'cavar' && (f.nv > 0 || ar <= 0))) && !f.errado && !fim && !f.usado) {
         if (modo === 'alvo' && cfg.pergunta) botao = `<button type="button" class="fr-esse">${c.esc(en ? 'This one' : 'É esse')}</button>`;
         if (modo === 'cavar') botao = `<button type="button" class="fr-esse cava">${c.esc(en ? 'Dig here' : 'Cavar aqui')}</button>`;
       }
@@ -194,6 +206,7 @@ function faro(root, c) {
     }
 
     tam(); addEventListener('resize', tam);
+    fontes.forEach((f) => { if (f.jaCheirou) { f.nv = 1; f.k = 1; desenhaTag(f); } });   // v6.12 · quem seguiu a coisa fina já chega com a primeira camada
     const loop = (now) => {
       if (!root.isConnected) return;
       const dt = Math.min(.05, (now - last) / 1000); last = now;
@@ -236,7 +249,7 @@ function faro(root, c) {
         if (a >= 1 && !auto.feito) { auto.dt = (auto.dt || 0) + dt; if (auto.dt > 2.6) { auto.feito = true; if (auto.cheiro) c.cheiro(auto.cheiro, auto.modo); termina({ seguidos: fontes.filter((x) => x.feito).length, pontos: 600 + 250 * fontes.filter((x) => x.feito && !x.auto).length }, 2600); } }
       }
       // cheirar: a fonte mais perto do nariz, dentro do alcance, ganha camada
-      const RS = toque ? 105 : 90;
+      const RS = H > W ? 58 : toque ? 105 : 90;
       let alvoNz = null, dMin = 1e9;
       if (puxa) fontes.forEach((f) => { if (f.feito || f.auto || f.vis < .5) return; const d = Math.hypot(nz.x - fx(f), nz.y - fy(f)); if (d < RS && d < dMin) { dMin = d; alvoNz = f; } });
       // a fome: perto da comida, o nariz é puxado para ela
@@ -320,7 +333,7 @@ function quieto(root, c) {
   const en = c.lang === 'en';
   // o roteiro da marcha: [tipo, segundos]
   const ROT = cfg.roteiro || [['marcha', 3.2], ['para', 2.4], ['marcha', 2.8], ['para', 3.2], ['marcha', 2.2], ['para', 4.0], ['marcha', 1.6]];
-  const AR = cfg.ar || 4.8;
+  const TOQ = matchMedia('(pointer: coarse)').matches, AR = (cfg.ar || 4.8) * (TOQ ? 1.25 : 1), GRACA = TOQ ? .75 : .55;
   return new Promise((resolve) => {
     fundo(root, cfg.img, 'qt-bg');
     root.insertAdjacentHTML('beforeend', '<div class="qt-sombras"><i></i><i></i><i></i></div><div class="qt-para"><svg viewBox="0 0 100 160" preserveAspectRatio="xMidYMax meet"><path d="M50 6c-11 0-19 8-19 19v6c0 7 4 13 9 16-14 3-27 10-31 22L4 160h92l-5-91c-4-12-17-19-31-22 5-3 9-9 9-16v-6C69 14 61 6 50 6z"/></svg></div><div class="qt-anel"><svg viewBox="0 0 100 100"><circle class="fundo" cx="50" cy="50" r="44"/><circle class="ar" cx="50" cy="50" r="44"/></svg><span>' + (en ? 'air' : 'ar') + '</span></div><div class="qt-estado"></div>');
@@ -334,18 +347,18 @@ function quieto(root, c) {
     mostra('ini');
     const P = painel(root);
     c.gesto(root, 'segurar', 'quieto');
-    let ar = 1, fase = 0, tf = 0, sons = 0, comecou = false, fim = false, last = performance.now(), passo = 0, avisou = false, puxou = false;
+    let solto = 0, ar = 1, fase = 0, tf = 0, sons = 0, comecou = false, fim = false, last = performance.now(), passo = 0, avisou = false, puxou = false;
     const tipo = () => (ROT[fase] || ['fim'])[0];
     const S = segura(root, {
       down: () => { if (!comecou) { comecou = true; A.sfx('marcha-abafada', .7, () => {}); } },
-      up: () => { if (!comecou || fim) return; if (tipo() === 'para') ouvido(en ? 'Kronk breathe. Iron hear.' : 'Kronk respirar. Ferro ouvir.'); },
+      up: () => { if (!comecou || fim) return; if (tipo() === 'para' && tf > .3) solto = -1.5; if (tipo() === 'para' && tf > .3) ouvido(en ? 'Kronk breathe. Iron hear.' : 'Kronk respirar. Ferro ouvir.'); },
     });
     const ouvido = (t) => {
       sons++; root.classList.remove('som'); void root.offsetWidth; root.classList.add('som');
       A.sfx('crianca-som', .6, () => { A.tone(180, .25, 'triangle', .07, 0, .7); });
       P.diz(t, c);
       // a sombra demora mais no couro: quem ouviu fica
-      if (tipo() === 'para') tf = Math.max(0, tf - 1.2);
+      if (tipo() === 'para') tf = Math.max(0, tf - .5);
     };
     const loop = (now) => {
       if (!root.isConnected || fim) return;
@@ -356,6 +369,7 @@ function quieto(root, c) {
         // o ar
         if (prende) { ar -= dt / AR; if (ar <= 0) { ar = .35; if (!BOT()) { puxou = true; ouvido(en ? 'Air finish. Kronk pull air.' : 'Ar acabar. Kronk puxar ar.'); } } }
         else ar = Math.min(1, ar + dt / 1.1);
+        if (t === 'para' && !prende && !BOT()) { solto += dt; if (solto > GRACA) { solto = GRACA - 1.5; ouvido(en ? 'Kronk breathe. Iron hear.' : 'Kronk respirar. Ferro ouvir.'); } } else solto = 0;
         anel.style.strokeDashoffset = (277 * (1 - ar)).toFixed(1);
         root.classList.toggle('pouco-ar', ar < .3);
         // a marcha: passos altos; a parada: silêncio e o coração
@@ -393,7 +407,7 @@ function tocha(root, c) {
     const luz = root.querySelector('.tc-luz'), kr = root.querySelector('.tc-kronk');
     const P = painel(root);
     c.gesto(root, 'segurar', 'tocha');
-    let prog = 0, visto = 0, last = performance.now(), fim = false, tt = 0, pegou = false, comecou = false;
+    const TOQ = matchMedia('(pointer: coarse)').matches, FOME = !!(c.fomeAlta && c.fomeAlta()), CALADO = TOQ ? 2.6 : 2; let deitado = 0, chama = 0, prog = 0, visto = 0, last = performance.now(), fim = false, tt = 0, pegou = false, comecou = false;
     const S = segura(root, { down: () => { comecou = true; } });
     const loop = (now) => {
       if (!root.isConnected || fim) return;
@@ -403,23 +417,25 @@ function tocha(root, c) {
         // a luz da torre: vai e volta, devagar
         // a luz anda em velocidade que muda; às vezes o sentinela para e olha
         if (!loop.pausa && Math.random() < dt * .16) loop.pausa = .7 + Math.random() * .6;
-        if (loop.pausa) loop.pausa = Math.max(0, loop.pausa - dt); else loop.ph = (loop.ph || 0) + dt * 1.45 * (1 + .4 * Math.sin(tt * .7));
+        if (chama > 0) { chama -= dt; const alvo = .06 + prog * .84, at = .5 + Math.sin(loop.ph || 0) * .48, s = Math.asin(clamp((alvo - .5) / .48, -1, 1)); loop.ph = Math.asin(clamp((at - .5) / .48, -1, 1)); loop.ph += clamp(s - loop.ph, -1.6 * dt, 1.6 * dt); }
+        else if (loop.pausa) loop.pausa = Math.max(0, loop.pausa - dt); else loop.ph = (loop.ph || 0) + dt * 1.45 * (1 + .4 * Math.sin(tt * .7));
         const lx = .5 + Math.sin(loop.ph || 0) * .48;
         luz.style.left = (lx * 100) + '%';
         const kx = .06 + prog * .84; kr.style.left = (kx * 100) + '%';
         const parado = S.on || (BOT() && Math.abs(lx - kx) < .2);
         const andando = !parado && (comecou || BOT());
+        if (FOME && !BOT()) { deitado = S.on ? deitado + dt : 0; if (deitado > CALADO && chama <= 0) { deitado = -2; chama = 1.6; A.ronco && A.ronco(1); P.diz('§GRRUM.', c); } }
         if (andando) prog = Math.min(1, prog + dt * (BOT() ? .5 : .085));
         kr.classList.toggle('anda', andando);
         const sob = Math.abs(lx - kx) < .085;
         root.classList.toggle('perigo', Math.abs(lx - kx) < .2);
-        if (sob && andando && !pegou && visto < 3) {
-          pegou = true; visto++; prog = Math.max(0, prog - .07);
+        if (sob && andando && !pegou) {
+          pegou = true; visto = Math.min(3, visto + 1); prog = Math.max(0, prog - (TOQ ? .12 : .16));
           A.sfx('sentinela-grito', .6, () => { A.tone(300, .3, 'sawtooth', .04, 0, 1.3); });
           root.classList.remove('visto'); void root.offsetWidth; root.classList.add('visto');
           P.diz(c.lang === 'en' ? 'Iron look. Iron shout. Kronk go back one step.' : 'Ferro olhar. Ferro gritar. Kronk voltar um passo.', c);
         }
-        if (!sob) pegou = false;
+        if (pegou) loop.tp = (loop.tp || 0) + dt; if (!sob && loop.tp > 1.6) { pegou = false; loop.tp = 0; }
         if (prog >= 1) {
           fim = true; S.fim();
           P.diz(c.lang === 'en' ? 'Kronk at the tents. Kronk under the wheel.' : 'Kronk nas tenda. Kronk debaixo da roda.', c);
@@ -438,7 +454,7 @@ function olhar(root, c) {
   const { A, L, tr, st } = c, ex = L.laje;
   return new Promise((resolve) => {
     root.classList.add('explorar', 'olhar');
-    root.insertAdjacentHTML('beforeend', `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${ex.img}')"></div></div><p class="ex-instr"></p><div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`);
+    root.insertAdjacentHTML('beforeend', `<div class="ex-rolo"><div class="ex-caixa" style="--r:${ex.proporcao};background-image:url('${LV(ex.img)}')"></div></div><p class="ex-instr"></p><div class="ex-texto"><div class="ex-corpo"></div><div class="ex-acoes"></div></div>`);
     const caixa = root.querySelector('.ex-caixa'), corpo = root.querySelector('.ex-corpo'), acoes = root.querySelector('.ex-acoes'), instr = root.querySelector('.ex-instr');
     c.gesto(root, 'tocar', 'olhar');
     const vistos = [];
@@ -475,13 +491,13 @@ function treino(root, c) {
   const en = c.lang === 'en';
   const ROT = (cfg.roteiro || ['real', 'real', 'isca', 'real', 'isca', 'isca', 'real', 'real']).slice();
   return new Promise((resolve) => {
-    root.insertAdjacentHTML('beforeend', `<div class="tr-cena"><div class="tr-img guarda" style="background-image:url('${cfg.guarda}')"></div><div class="tr-img ergue" style="background-image:url('${cfg.ergue}')"></div><div class="tr-img bate" style="background-image:url('${cfg.bate || cfg.guarda}')"></div><i class="tr-poeira"></i><i class="tr-fio"></i></div><div class="j6-veu leve"></div><ol class="tr-cont">${'<li></li>'.repeat(ROT.length)}</ol><div class="tr-dor"></div><div class="tr-tok"></div>`);
+    root.insertAdjacentHTML('beforeend', `<div class="tr-cena"><div class="tr-img guarda" style="background-image:url('${LV(cfg.guarda)}')"></div><div class="tr-img ergue" style="background-image:url('${LV(cfg.ergue)}')"></div><div class="tr-img bate" style="background-image:url('${LV(cfg.bate || cfg.guarda)}')"></div><i class="tr-poeira"></i><i class="tr-fio"></i></div><div class="j6-veu leve"></div><ol class="tr-cont">${'<li></li>'.repeat(ROT.length)}</ol><div class="tr-dor"></div><div class="tr-tok"></div>`);
     const P = painel(root), cont = root.querySelectorAll('.tr-cont li');
     c.gesto(root, 'tocar', 'treino');
     let fase = 'guarda', t = 0, dur = 1.6, k = 0, n = 0, acertos = 0, enganado = 0, fim = false, last = performance.now(), ensinou = false, viuVinda = false, viuIsca = false;
     const cls = (f) => { root.dataset.f = f; };
     const set = (f, d) => { fase = f; t = 0; dur = d; cls(f); };
-    const aperto = () => Math.max(.5, .82 - k * .045);   // a janela da vinda encurta
+    const TOQ = matchMedia('(pointer: coarse)').matches, aperto = () => Math.max(.5, .82 - k * .045) * (TOQ ? 1.4 : 1);   // a janela da vinda encurta
     const bastao = () => A.sfx('bastao', .7, () => { A.tone(420, .07, 'square', .06); A.hiss(.08, 2000, 2, .1); });
     const dor = (txt) => { bastao(); P.diz(txt, c); root.classList.remove('dor'); void root.offsetWidth; root.classList.add('dor'); };
     const tok = () => { A.sfx('bastao', .8, () => { A.tone(300, .06, 'square', .08); }); root.classList.remove('tok'); void root.offsetWidth; root.classList.add('tok'); };
@@ -572,7 +588,7 @@ function carne(root, c) {
 function seguro(root, c) {
   const { A, L, st, tr } = c, cfg = L.seguro;
   return new Promise((resolve) => {
-    root.insertAdjacentHTML('beforeend', `<div class="sg-longe" style="background-image:url('${cfg.fundo}')"></div><div class="sg-maos" style="background-image:url('${typeof cfg.img === 'function' ? cfg.img(st) : cfg.img}')"></div><div class="sg-borda"></div><ol class="tr-cont">${'<li></li>'.repeat(3)}</ol>`);
+    root.insertAdjacentHTML('beforeend', `<div class="sg-longe" style="background-image:url('${LV(cfg.fundo)}')"></div><div class="sg-maos" style="background-image:url('${typeof cfg.img === 'function' ? cfg.img(st) : cfg.img}')"></div><div class="sg-borda"></div><ol class="tr-cont">${'<li></li>'.repeat(3)}</ol>`);
     const longe = root.querySelector('.sg-longe'), maos = root.querySelector('.sg-maos'), cont = root.querySelectorAll('.tr-cont li');
     const P = painel(root);
     c.gesto(root, 'puxar', 'seguro');

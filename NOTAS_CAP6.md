@@ -167,3 +167,31 @@ Feito com o Prompt Mestre de Interatividade v6 (decisões D23 a D28). Telas com 
 
 ### Contemplativos declarados (§5.5)
 - `k6a → k6b → k6c` (a guerra pelo cheiro aos 16) e `k8x` (o fim: "Pira esperar Kronk dizer. Kronk num dizer.").
+
+## Versão 6.11.1 (21/12/2026): três defeitos técnicos, sem texto novo
+- `inicio` passou a copiar `cuidouHessa` e `tom` do Cap. V. Sem isso, o risco no braço da Hessa (`k3c`) e a fala dela sobre o jeito do velho da luz (`k8o3`) nunca variavam.
+- Tela final: a graxa cinza no primeiro corte só para quem escolheu passá-la (`pote21 = corte`).
+- `k2-luto.jpg`: o pôster provisório deu lugar ao primeiro quadro do vídeo.
+
+## Versão 6.12 (22/12/2026): clareza, celular e minijogos
+Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As escolhas de três opções ficam como estão:** o cuidado com o número três vale só para o texto. Inclui a 6.11.1.
+
+### Texto
+- `k2c`: os Grakh choram os mortos deles ("Uns grande num voltar.").
+- Gestos plantados antes das cenas que dependem deles: pé na areia (`k1b`), pulso no pescoço (`k1c`), cinza no braço (`k8b`).
+- O velho que morre na coluna virou "Grande de mão de cinza"; as linhas do Tukk em `k8v` foram para `k8v2`, depois da fala da mãe.
+- `k8m` sem ar: "Ferro acordar outro ferro. Kronk ficar rente na areia."
+
+### Jogos
+- `k8n` (o pão, o Rangido) aparece em todas as rotas. `st.f.semAr` deixa só "Cheirar o caminho e voltar".
+- "Ir na coisa fina" dá a primeira camada do cheiro. A quarta camada é "Gordura."
+- Quieto: parado ou segurando sem parar gera barulho. Tocha: ser visto custa caminho.
+- Batalha: a queda recomeça a tela atual, um pouco mais fácil. Cavar gasta Sol (6).
+
+### Celular
+- Painel até 55% em pé; barriga acima do painel; câmera na luta em pé; etiqueta do cheiro ao lado do nariz com o aparelho deitado.
+- `assets/images/m/`: 87 imagens leves, só para o celular. Ao trocar uma imagem, refaça a versão leve.
+- Pausa total quando a aba some ou a tela bloqueia.
+
+### Tela final
+- Cinco linhas de eco e no máximo quatro notas do nariz.

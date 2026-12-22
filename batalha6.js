@@ -141,11 +141,12 @@ window.BATALHA6 = function (root, c) {
     };
 
     // ---------- estado
-    const K = { tipo: 'kronk', x: 260, dir: 1, est: 'guarda', a: 'guarda', f: 0, t: 0, hp: hpMax, inv: 0, cai: 0, vx: 0, fol: 100, folT: 1, esqT: -9 };
+    const X0 = matchMedia('(pointer: coarse)').matches ? 440 : 260;
+    const K = { tipo: 'kronk', x: X0, dir: 1, est: 'guarda', a: 'guarda', f: 0, t: 0, hp: hpMax, inv: 0, cai: 0, vx: 0, fol: 100, folT: 1, esqT: -9 };
     let vidas = 3;
     let furia = furia0, furiaMax = furia0, mortos = 0, golpes = 0, quedas = 0, tempo = 0, fim = false;
-    let inimigos = [], flechas = [], parts = [], pocas = [], arcos = [], lento = 0, ensinouCheiro = false, flashB = 0, tela = 0, ondaI = 0, fase = 'luta', fila = [], seta = false, slide = 0, hitstop = 0, shake = 0, shakeM = 0, regen = 0, respT = 0, semLuta = 0, dorTela = 0;
-    const quedasOnda = {}; let facil = 1;
+    let mortosTela = 0, inimigos = [], flechas = [], parts = [], pocas = [], arcos = [], lento = 0, ensinouCheiro = false, flashB = 0, tela = 0, ondaI = 0, fase = 'luta', fila = [], seta = false, slide = 0, hitstop = 0, shake = 0, shakeM = 0, regen = 0, respT = 0, semLuta = 0, dorTela = 0;
+    const TOQ = matchMedia('(pointer: coarse)').matches; const quedasOnda = {}; let facil = 1, calma = TOQ ? 1.25 : 1, VW = W, camX = 0;
     const bgs = cfg.telas.map((s) => { const im = new Image(); im.src = s; return im; });
 
     // as ondas de cada tela (§9.4 do roteiro)
@@ -305,9 +306,9 @@ window.BATALHA6 = function (root, c) {
     const proxAcao = (e) => {
       // o que ele faz quando o tempo acabar: bater (com o suor antes) ou baixar a guarda um instante
       const cedo = tela === 0 && mortos < 2;
-      if (e.tipo === 'escudeiro') { e.prox = Math.random() < .75 ? 'ataca' : 'espera'; e.timer = 1.6 + Math.random() * 1.4; return; }
+      if (e.tipo === 'escudeiro') { e.prox = Math.random() < .75 ? 'ataca' : 'espera'; e.timer = (1.6 + Math.random() * 1.4) * calma; return; }
       e.prox = Math.random() < (cedo ? .55 : .68) ? 'ataca' : 'abre';
-      e.timer = (cedo ? 1.9 : 1.15) + Math.random() * (cedo ? 1.1 : 1.0);
+      e.timer = ((cedo ? 1.9 : 1.15) + Math.random() * (cedo ? 1.1 : 1.0)) * calma;
     };
     let ensinouGuarda = false, ensinouAr = false;
 
@@ -392,7 +393,7 @@ window.BATALHA6 = function (root, c) {
       }
     }
     function morre(e, dir) {
-      e.morto = true; e.est = 'morre'; mortos++; furia = clamp(furia + 12, 0, 100); SOM.mata();
+      e.morto = true; e.est = 'morre'; mortos++; mortosTela++; furia = clamp(furia + 12, 0, 100); SOM.mata();
       if (e.tipo === 'simon') { e.est = 'cai'; poe(e, 'cai'); fase = 'fim'; hitstop = .45; shake = .5; shakeM = 22; flashB = 1; legenda('—', 10); return; }
       poe(e, e.tipo === 'escudeiro' ? 'apanha' : 'morre');
       e.dir = anim(e).cai === 'frente' ? dir : -dir;   // quem cai de frente cai para longe do Kronk
@@ -539,15 +540,15 @@ window.BATALHA6 = function (root, c) {
       // a onda recomeça na mesma tela, com a fúria do começo
       vidas--;
       if (vidas <= 0) {
-        // três vezes no chão: as Goelas desde o começo
-        vidas = 3; tela = 0; ondaI = 0; mortos = 0; furia = furia0; K.hp = hpMax; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = 260;
+        // cair de vez: recomeça a tela em que ele está, com os inimigos mais lentos (v6.12)
+        vidas = 3; ondaI = 0; mortos = Math.max(0, mortos - (mortosTela || 0)); mortosTela = 0; facil = Math.max(.5, facil - .15); calma = Math.min(1.7, calma + .15); furia = furia0; K.hp = hpMax; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = X0;
         inimigos = []; flechas = []; pocas = []; fase = 'chegou'; chegou = tempo; seta = false;
-        TELAS.forEach((t) => t.forEach((o) => { o._ikk = o._dorgh = o._lanca = o._fim = false; }));
-        legenda(cfg.legendas.recomeca || 'Três vez no chão. Começar de novo.', 3000);
+        [TELAS[tela]].forEach((t) => t.forEach((o) => { o._ikk = o._dorgh = o._lanca = o._fim = false; }));
+        legenda(cfg.legendas.recomeca || 'Kronk no chão. Kronk levantar. Ferro ainda estar aqui.', 3000);
         return;
       }
-      const k = chave(); quedasOnda[k] = (quedasOnda[k] || 0) + 1; if (quedasOnda[k] >= 2) facil = .7;
-      K.hp = hpMax; furia = furia0; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = 260;
+      const k = chave(); quedasOnda[k] = (quedasOnda[k] || 0) + 1; facil = quedasOnda[k] >= 2 ? .6 : .8; calma = Math.min(1.7, calma + .12);
+      K.hp = hpMax; furia = furia0; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = X0;
       inimigos = inimigos.filter((e) => e.morto && e.some > 0); flechas = [];
       comecaOnda();
     }
@@ -586,12 +587,12 @@ window.BATALHA6 = function (root, c) {
         const ant = e.f; const acabou = avanca(e, dt);
         if (!e.avisou && e.f >= a.aviso) { e.avisou = true; SOM.corda(); }
         if (!e.soltou && ant < a.impacto && e.f >= a.impacto) { e.soltou = true; SOM.flecha(); arco(e, false, true); flechas.push({ x: e.x + lado * 40, y: CHAO - HOMEM_H * .72, vx: lado * 1500, de: e }); }
-        if (acabou) { e.est = 'posto'; poe(e, 'guarda'); e.timer = 2.4 + Math.random() * 1; }
+        if (acabou) { e.est = 'posto'; poe(e, 'guarda'); e.timer = (2.4 + Math.random() * 1) * calma; }
         return;
       }
       if (e.tipo === 'simon') return simon(e, dt, dist, lado);
       if (e.est === 'ataca') {
-        const ant = e.f; const acabou = avanca(e, dt);
+        const ant = e.f; const acabou = avanca(e, dt, e.f < a.impacto ? 1 / Math.min(1.4, calma) : 1);
         if (ant < a.impacto && e.f >= a.impacto) {
           arco(e, false, true);
           const pega = Math.abs(e.x - K.x) <= REACH[e.tipo] && (K.x - e.x) * e.dir > 0;
@@ -630,7 +631,7 @@ window.BATALHA6 = function (root, c) {
       }
       if (e.est === 'recua') { e.dir = lado; e.x += Math.sign(e.alvoX - e.x) * 260 * dt; e.rt = (e.rt || 0) + dt; avanca(e, dt); if (Math.abs(e.alvoX - e.x) < 10 || e.rt > 1.3) { e.est = 'gesto'; poe(e, 'gesto'); e.timer = 2; sfx('simon-peito', .6, () => { A.tone(160, .1, 'sine', .08); A.tone(160, .1, 'sine', .08, .35); }); } return; }
       if (e.est === 'ataca') {
-        const ant = e.f; const acabou = avanca(e, dt, vel);
+        const ant = e.f; const acabou = avanca(e, dt, e.f < a.impacto ? vel / Math.min(1.4, calma) : vel);
         if (ant < a.impacto && e.f >= a.impacto) {
           arco(e, e.fase === 3, true);
           const pega = Math.abs(e.x - K.x) <= REACH.simon && (K.x - e.x) * e.dir > 0;
@@ -643,7 +644,7 @@ window.BATALHA6 = function (root, c) {
         }
         return;
       }
-      if (e.est === 'aberto') { e.timer -= dt; avanca(e, dt); if (e.timer <= 0) { e.est = 'guarda'; poe(e, 'guarda'); e.timer = (1 + Math.random() * .7) / vel; } return; }
+      if (e.est === 'aberto') { e.timer -= dt; avanca(e, dt); if (e.timer <= 0) { e.est = 'guarda'; poe(e, 'guarda'); e.timer = (1 + Math.random() * .7) / vel * calma; } return; }
       const sx = clamp(K.x - lado * PARA.simon, 90, W - 90);
       if (Math.abs(sx - e.x) > 22) { if (e.a !== 'andar') poe(e, 'andar'); e.est = 'anda'; e.dir = Math.sign(sx - e.x) || lado; e.x += Math.sign(sx - e.x) * 180 * vel * dt; avanca(e, dt); return; }
       if (e.est !== 'guarda') { e.est = 'guarda'; poe(e, 'guarda'); }
@@ -672,7 +673,7 @@ window.BATALHA6 = function (root, c) {
       if (fase === 'desliza') {
         slide += dt; K.x = W - 30 - slide * 1400;
         if (slide >= 1) {
-          tela++; ondaI = 0; K.x = 120; fase = 'chegou'; K.hp = hpMax; K.fol = 100; inimigos = inimigos.filter(() => false); pocas = []; flechas = [];
+          tela++; ondaI = 0; mortosTela = 0; K.x = 120; fase = 'chegou'; K.hp = hpMax; K.fol = 100; inimigos = inimigos.filter(() => false); pocas = []; flechas = [];
           const t0 = tempo; chegou = t0;
           if (tela === 2) setTimeout(() => { if (!fim) legenda(cfg.legendas.entra3, 3200); }, 3000);
         }
@@ -695,7 +696,8 @@ window.BATALHA6 = function (root, c) {
       cx.fillStyle = 'rgba(20,12,8,.25)'; cx.fillRect(ox, CHAO + 10, W, H - CHAO);
     }
     function quadro() {
-      cx.save();
+      if (VW < W) { const alvo = clamp(K.x + K.dir * 90 - VW / 2, 0, W - VW); camX += (alvo - camX) * .09; } else camX = 0;
+      cx.save(); cx.translate(-camX, 0);
       if (shake > 0) cx.translate((Math.random() - .5) * shakeM, (Math.random() - .5) * shakeM);
       if (fase === 'desliza') { fundoTela(tela, -slide * W); fundoTela(tela + 1, W - slide * W); }
       else fundoTela(tela, 0);
@@ -765,23 +767,25 @@ window.BATALHA6 = function (root, c) {
       });
       cx.globalAlpha = 1;
       cx.restore();
+      // fora do quadro (em pé): uma marca na borda de quem vai bater
+      if (VW < W) inimigos.forEach((e) => { if (e.morto || !['ataca', 'atira'].includes(e.est)) return; const x = e.x - camX; if (x > 0 && x < VW) return; const d = x < 0 ? 1 : -1, bx = x < 0 ? 26 : VW - 26; cx.fillStyle = `rgba(255,96,48,${.6 + .4 * Math.sin(tempo * 20)})`; cx.beginPath(); cx.moveTo(bx - d * 18, H * .52); cx.lineTo(bx + d * 14, H * .52 - 26); cx.lineTo(bx + d * 14, H * .52 + 26); cx.fill(); });
       // a seta: a tela abriu
-      if (seta) { const a = .5 + .5 * Math.sin(tempo * 6); cx.fillStyle = `rgba(255,226,173,${a})`; cx.font = 'bold 96px serif'; cx.textAlign = 'right'; cx.fillText('→', W - 40, H * .42); cx.textAlign = 'left'; }
+      if (seta) { const a = .5 + .5 * Math.sin(tempo * 6); cx.fillStyle = `rgba(255,226,173,${a})`; cx.font = 'bold 96px serif'; cx.textAlign = 'right'; cx.fillText('→', VW - 40, H * .42); cx.textAlign = 'left'; }
       // a vida: a borda escurece e avermelha
       const vida = clamp(K.hp / hpMax, 0, 1);
-      if (vida < 1) { const g = cx.createRadialGradient(W / 2, H / 2, H * (.35 + vida * .4), W / 2, H / 2, W * .65); g.addColorStop(0, 'rgba(60,0,0,0)'); g.addColorStop(1, `rgba(70,0,0,${(1 - vida) * .85})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
+      if (vida < 1) { const g = cx.createRadialGradient(VW / 2, H / 2, H * (.35 + vida * .4), VW / 2, H / 2, VW * .65); g.addColorStop(0, 'rgba(60,0,0,0)'); g.addColorStop(1, `rgba(70,0,0,${(1 - vida) * .85})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
       // a fúria: esquenta; no alto, a visão fecha em túnel
-      if (furia >= 50) { cx.fillStyle = `rgba(150,40,10,${(furia - 50) / 50 * .16})`; cx.fillRect(0, 0, W, H); }
-      if (furia >= 80) { const g = cx.createRadialGradient(W / 2, H * .55, H * .32, W / 2, H * .55, W * .55); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.78)'); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
-      if (lento > 0) { cx.fillStyle = `rgba(20,30,40,${lento * .35})`; cx.fillRect(0, 0, W, H); }
-      if (dorTela > 0) { const g = cx.createRadialGradient(W / 2, H / 2, H * .25, W / 2, H / 2, W * .6); g.addColorStop(0, 'rgba(160,0,0,0)'); g.addColorStop(1, `rgba(170,0,0,${dorTela * .6})`); cx.fillStyle = g; cx.fillRect(0, 0, W, H); }
-      if (flashB > 0) { cx.fillStyle = `rgba(255,245,230,${flashB * .7})`; cx.fillRect(0, 0, W, H); }
-      if (fase === 'fim') { cx.fillStyle = `rgba(0,0,0,${clamp(fimT / 2.2, 0, 1)})`; cx.fillRect(0, 0, W, H); }
+      if (furia >= 50) { cx.fillStyle = `rgba(150,40,10,${(furia - 50) / 50 * .16})`; cx.fillRect(0, 0, VW, H); }
+      if (furia >= 80) { const g = cx.createRadialGradient(VW / 2, H * .55, H * .32, VW / 2, H * .55, VW * .55); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.78)'); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
+      if (lento > 0) { cx.fillStyle = `rgba(20,30,40,${lento * .35})`; cx.fillRect(0, 0, VW, H); }
+      if (dorTela > 0) { const g = cx.createRadialGradient(VW / 2, H / 2, H * .25, VW / 2, H / 2, VW * .6); g.addColorStop(0, 'rgba(160,0,0,0)'); g.addColorStop(1, `rgba(170,0,0,${dorTela * .6})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
+      if (flashB > 0) { cx.fillStyle = `rgba(255,245,230,${flashB * .7})`; cx.fillRect(0, 0, VW, H); }
+      if (fase === 'fim') { cx.fillStyle = `rgba(0,0,0,${clamp(fimT / 2.2, 0, 1)})`; cx.fillRect(0, 0, VW, H); }
     }
 
     // ---------- o laço
     let last = performance.now(), fimT = 0;
-    const tam = () => { const r = root.getBoundingClientRect(); const s = Math.min(r.width / W, r.height / H); cv.style.width = (W * s) + 'px'; cv.style.height = (H * s) + 'px'; root.classList.toggle('retrato', r.height > r.width); };
+    const tam = () => { const r = root.getBoundingClientRect(); const s = Math.min(r.width / W, r.height / H); cv.style.width = (W * s) + 'px'; cv.style.height = (H * s) + 'px'; const re = r.height > r.width; root.classList.toggle('retrato', re); VW = re ? 860 : W; if (cv.width !== VW) cv.width = VW; const s2 = Math.min(r.width / VW, r.height / H); cv.style.width = (VW * s2) + 'px'; cv.style.height = (H * s2) + 'px'; };
     tam(); addEventListener('resize', tam);
     const encerra = () => {
       if (fim) return; fim = true;
