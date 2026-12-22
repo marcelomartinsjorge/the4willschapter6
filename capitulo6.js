@@ -369,7 +369,7 @@ window.LIVRO = {
         { t: T('Velho dormir e cheiro mudar. Kronk puxar orelha. Velho num acordar.', 'Old one sleep and smell change. Kronk pull ear. Old one not wake.'), cheiro: 'dormir', sente: 'dormir' },
       ]) },
 
-    { id: 'k1d', zona: 'fogo', nevoa: NEVOA[1], fundo: { img: IMG('comer-02'), dim: .4, clima: 'brasas', mascara: MASK('comer-02') },
+    { id: 'k1d', zona: 'fogo', nevoa: NEVOA[1], fundo: { img: IMG('comer-02'), dim: .4, clima: 'brasas' },
       texto: [T('Gordura. Quente. Barriga. Outra barriga.', 'Fat. Warm. Belly. Other belly.'), T('Mão. Dormir.', 'Hands. Sleep.')],
       comer: {} },
 
@@ -398,7 +398,7 @@ window.LIVRO = {
         T('— Maior ser pequeno ainda. Maior crescer.', '— Biggest be small still. Biggest grow.'),
       ] },
 
-    { id: 'k2d', zona: 'fogo', nevoa: NEVOA[2], fundo: { img: IMG('comer-04'), dim: .4, clima: 'brasas', mascara: MASK('comer-04') },
+    { id: 'k2d', zona: 'fogo', nevoa: NEVOA[2], fundo: { img: IMG('comer-04'), dim: .4, clima: 'brasas' },
       texto: [T('Carne. Barriga. Outra barriga. Grande de mão de cinza dar pra Kronk osso com mais carne.', 'Meat. Belly. Other belly. Big one with ash hands give Kronk bone with most meat.')],
       comer: {} },
 
@@ -450,7 +450,7 @@ window.LIVRO = {
         T('Kronk olhar. Lagarto parar.', 'Kronk look. Lizard stop.'),
       ] },
 
-    { id: 'k3f', zona: 'fogo', nevoa: NEVOA[3], fundo: { img: IMG('k3-ritual'), dim: .45, lado: 'dir', clima: 'brasas', mascara: MASK('k3-ritual') },
+    { id: 'k3f', zona: 'fogo', nevoa: NEVOA[3], fundo: { img: IMG('k3-ritual'), dim: .45, lado: 'dir', clima: 'brasas' },
       texto: [
         T('Grande dar pra Kronk melhor carne. Sempre. Kronk levar melhor carne pra Hessa.', 'Big ones give Kronk best meat. Always. Kronk take best meat to Hessa.'),
         { t: T('Hessa rasgar carne em dois. Devolver metade. Bater na cabeça de Kronk c’a mão.', 'Hessa tear meat in two. Give half back. Hit Kronk head with hand.'), sente: 'dar' },
@@ -467,7 +467,7 @@ window.LIVRO = {
         { id: 'peito', gesto: true, txt: T('Bater o punho na areia.', 'Hit the sand with your fist.'), acredita: 1, af: { dorgh: 1 }, resultado: [T('Hessa bater o punho na areia. Mais forte.', 'Hessa hit the sand with her fist. Harder.')] },   // o id 'peito' fica: saves e Cap. X leem p7 = peito
       ] } },
 
-    { id: 'k3h', zona: 'fogo', nevoa: NEVOA[3], fundo: { img: IMG('comer-07'), dim: .4, clima: 'brasas', mascara: MASK('comer-07') },
+    { id: 'k3h', zona: 'fogo', nevoa: NEVOA[3], fundo: { img: IMG('comer-07'), dim: .4, clima: 'brasas' },
       texto: [T('Meia carne. Ainda muito. Barriga. Outra barriga. Cheiro de Hessa perto.', 'Half meat. Still much. Belly. Other belly. Hessa smell near.')],
       comer: {} },
 
@@ -481,7 +481,7 @@ window.LIVRO = {
         { t: T('Boca dos pequeno cheirar fruta passada. Kronk num saber por quê.', 'Mouths of small ones smell of fruit gone bad. Kronk not know why.'), cheiro: 'ikk' },
       ] },
 
-    { id: 'k4b', zona: 'fogo', nevoa: NEVOA[4], fundo: { img: IMG('k4-carne'), dim: .45, clima: 'brasas', mascara: MASK('k4-carne') },
+    { id: 'k4b', zona: 'fogo', nevoa: NEVOA[4], fundo: { img: IMG('k4-carne'), dim: .45, clima: 'brasas' },
       texto: [
         T('Grande dar carne pra Kronk. Igual sempre. Pedaço grande.', 'Big ones give Kronk meat. Same as always. Big piece.'),
         T('Pequena sentar. Olhar a carne. Num pedir. Grakh num pedir.', 'Small one sit. Look at meat. Not ask. Grakh not ask.'),
@@ -516,7 +516,7 @@ window.LIVRO = {
         T('— Maior comer. Pequeno morrer, vir mais pequeno. Maior só ter um.', '— Biggest eat. Small ones die, more small ones come. Biggest only one.'),
       ] },
 
-    { id: 'k4d', zona: 'fogo', nevoa: NEVOA[4], fundo: { img: IMG('comer-11'), dim: .45, clima: 'brasas', mascara: MASK('comer-11') },
+    { id: 'k4d', zona: 'fogo', nevoa: NEVOA[4], fundo: { img: IMG('comer-11'), dim: .45, clima: 'brasas' },
       texto: [
         T('Barriga. Outra barriga. Kronk deitar. Pequeno num deitar. Pequeno olhar.', 'Belly. Other belly. Kronk lie down. Small ones not lie down. Small ones look.'),
         se((st) => st.f.partilhou && st.f.partilhou !== 'boca', T('Barriga menos cheia. Kronk dormir igual.', 'Belly less full. Kronk sleep anyway.')),
@@ -576,7 +576,7 @@ window.LIVRO = {
         { id: 'bracos', gesto: true, txt: T('Mostrar os braço marcado.', 'Show the hands that held.'), resultado: [T('Dorgh olhar as marca de dedo nos braço de Kronk. Dorgh ir embora. Num dizer nada.', 'Dorgh look at finger marks on Kronk arms. Dorgh go. Not say nothing.')] },
       ] } },
 
-    { id: 'k5e', zona: 'fogo', nevoa: NEVOA[5], fundo: { img: IMG('comer-13'), dim: .45, clima: 'brasas', mascara: MASK('comer-13') },
+    { id: 'k5e', zona: 'fogo', nevoa: NEVOA[5], fundo: { img: IMG('comer-13'), dim: .45, clima: 'brasas' },
       texto: [
         T('Carne dos que num voltar. Grakh num jogar carne fora. Barriga. Outra barriga.', 'Meat of the ones who not come back. Grakh not waste meat. Belly. Other belly.'),
         T('No ombro de Kronk, risco de unha. Unha dos que segurar. Corte de briga, nenhum.', 'On Kronk shoulder, scratch of nails. Nails of the ones who hold. Cut of fight, none.'),
@@ -632,7 +632,7 @@ window.LIVRO = {
         { id: 'nao-estar', fala: true, txt: T('KRONK NUM ESTAR LÁ.', 'KRONK NOT BE THERE.'), af: { hessa: 1 }, aviso: AV.hessa, resultado: [T('Ninguém responder. Hessa olhar Kronk.', 'Nobody answer. Hessa look at Kronk.')] },
       ] } },
 
-    { id: 'k6e', zona: 'rangido', nevoa: NEVOA[6] + .05, fundo: { img: IMG('comer-16'), dim: .45, clima: 'brasas', mascara: MASK('comer-16') },
+    { id: 'k6e', zona: 'rangido', nevoa: NEVOA[6] + .05, fundo: { img: IMG('comer-16'), dim: .45, clima: 'brasas' },
       texto: [
         T('Grande dar carne pra Kronk. Ainda. Menos que antes. Ainda mais que todo mundo.', 'Big ones give Kronk meat. Still. Less than before. Still more than all.'),
         T('Barriga. Outra barriga. Kronk deitar.', 'Belly. Other belly. Kronk lie down.'),
@@ -688,7 +688,7 @@ window.LIVRO = {
         { id: 'silencio', silencio: true, resultado: [T('{VELHO} esperar. Depois ir embora.', '{VELHO} wait. Then go.')] },
       ] } },
 
-    { id: 'k7e', zona: 'fogo', nevoa: NEVOA[7], fundo: (st) => ({ img: IMG(af(st, 'gup') >= 1 ? 'comer-18-gup' : 'comer-18'), dim: .45, clima: 'brasas', mascara: MASK(af(st, 'gup') >= 1 ? 'comer-18-gup' : 'comer-18') }),
+    { id: 'k7e', zona: 'fogo', nevoa: NEVOA[7], fundo: (st) => ({ img: IMG(af(st, 'gup') >= 1 ? 'comer-18-gup' : 'comer-18'), dim: .45, clima: 'brasas' }),
       texto: [
         T('Carne menor. Ainda carne. Barriga. Outra barriga.', 'Meat smaller. Still meat. Belly. Other belly.'),
         se((st) => af(st, 'gup') >= 1, T('Gup dormir na barriga de Kronk. Subir quando Kronk respirar. Descer.', 'Gup sleep on Kronk belly. Go up when Kronk breathe. Go down.')),
@@ -775,7 +775,7 @@ window.LIVRO = {
       ] } },
 
     // o melhor pedaço: um só ganha
-    { id: 'k8f2', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-figado'), dim: .45, lado: 'dir', clima: 'brasas' },
+    { id: 'k8f2', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-figado'), mascara: MASK('k8-figado'), dim: .45, lado: 'dir', clima: 'brasas' },
       texto: [
         se((st) => st.escolhas.caca21 === 'comer', T('Bicho ainda grande. Kronk levar o resto nas costa.', 'Beast still big. Kronk carry the rest on back.')),
         T('Fogo do Pira. Kronk abrir o bicho c’a pedra.', 'Pyre fire. Kronk open the beast with stone.'),
@@ -833,7 +833,7 @@ window.LIVRO = {
         { id: 'precisar', fala: true, txt: T('DORGH PRECISAR MAIS QUE KRONK.', 'DORGH NEED IT MORE THAN KRONK.'), af: { dorgh: -2 }, aviso: AV.dorgh, resultado: [T('Dorgh levantar. Dorgh pegar o fígado e jogar no fogo.', 'Dorgh stand. Dorgh take liver and throw it in fire.'), T('Cheiro de fígado queimar.', 'Smell of liver burn.'), Q('dorgh', T('— Dorgh comer o que Dorgh matar.', '— Dorgh eat what Dorgh kill.'))] },
       ] } },
 
-    { id: 'k8g-barriga', se: (st) => st.escolhas.melhor21 === 'barriga', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-figado'), dim: .45, lado: 'dir', clima: 'brasas' },
+    { id: 'k8g-barriga', se: (st) => st.escolhas.melhor21 === 'barriga', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-figado'), mascara: MASK('k8-figado'), dim: .45, lado: 'dir', clima: 'brasas' },
       texto: [
         T('Kronk comer o fígado ali, na frente do fogo. Quente. Barriga quieta um pouco.', 'Kronk eat liver right there, in front of fire. Warm. Belly quiet a little.'),
         T('{VELHO} fazer sim c’a cabeça. Igual quando Kronk pequeno.', '{VELHO} nod. Like when Kronk small.'),
@@ -1051,13 +1051,13 @@ window.LIVRO = {
       ],
       // v6.10 · T6: a carne que a Hessa não rasgou (k8q). Só se ela ficou com a carne.
       escolha: { id: 'carne21', se: temCarne21, pergunta: T('A carne de Hessa', 'Hessa meat'), opcoes: [
-        { id: 'fogo', gesto: true, txt: T('Pôr a carne no fogo c’Hessa.', 'Put the meat in the fire with Hessa.'), fundo: { img: IMG('k8r-carne-fogo'), dim: .4, lado: 'dir', clima: 'brasas' },
+        { id: 'fogo', gesto: true, txt: T('Pôr a carne no fogo c’Hessa.', 'Put the meat in the fire with Hessa.'), fundo: { img: IMG('k8r-carne-fogo'), mascara: MASK('k8r-carne-fogo'), dim: .4, lado: 'dir', clima: 'brasas' },
           resultado: [T('Carne queimar c’Hessa. Cheiro igual. Kronk num saber qual ser qual.', 'Meat burn with Hessa. Same smell. Kronk not know which be which.')] },
-        { id: 'rasgar', se: (st) => af(st, 'gup') >= 1, gesto: true, txt: T('Rasgar em dois. Metade pra Gup.', 'Tear in two. Half for Gup.'), fome: -10, af: { gup: 1 }, aviso: AV.gup, fundo: { img: IMG('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
+        { id: 'rasgar', se: (st) => af(st, 'gup') >= 1, gesto: true, txt: T('Rasgar em dois. Metade pra Gup.', 'Tear in two. Half for Gup.'), fome: -10, af: { gup: 1 }, aviso: AV.gup, fundo: { img: IMG('k8r-carne-rasgar'), mascara: MASK('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
           resultado: [{ t: T('Kronk rasgar. Igual Hessa. Gup comer metade.', 'Kronk tear. Like Hessa. Gup eat half.'), sente: 'dar' }, T('Kronk comer a outra metade. Boca abrir.', 'Kronk eat the other half. Mouth open.')] },
-        { id: 'rasgar', se: (st) => af(st, 'gup') < 1, gesto: true, txt: T('Rasgar em dois. Metade pra um pequeno.', 'Tear in two. Half for a small one.'), fome: -10, fundo: { img: IMG('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
+        { id: 'rasgar', se: (st) => af(st, 'gup') < 1, gesto: true, txt: T('Rasgar em dois. Metade pra um pequeno.', 'Tear in two. Half for a small one.'), fome: -10, fundo: { img: IMG('k8r-carne-rasgar'), mascara: MASK('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
           resultado: [{ t: T('Kronk rasgar. Igual Hessa. Pequeno olhar a metade. Pegar. Correr.', 'Kronk tear. Like Hessa. Small one look at the half. Take. Run.'), sente: 'dar' }, T('Kronk comer a outra metade. Boca abrir.', 'Kronk eat the other half. Mouth open.')] },
-        { id: 'comer', barriga: true, txt: T('COMER.', 'EAT.'), fome: -35, af: { velho: 1 }, aviso: AV.velho, fundo: { img: IMG('k8r-carne-comer'), dim: .4, clima: 'brasas' },
+        { id: 'comer', barriga: true, txt: T('COMER.', 'EAT.'), fome: -35, af: { velho: 1 }, aviso: AV.velho, fundo: { img: IMG('k8r-carne-comer'), mascara: MASK('k8r-carne-comer'), dim: .4, clima: 'brasas' },
           resultado: [T('Kronk comer a carne de Hessa. Toda. Barriga quieta.', 'Kronk eat Hessa meat. All. Belly quiet.'), T('{VELHO} fazer sim c’a cabeça.', '{VELHO} nod head.')] },
       ] } },
 

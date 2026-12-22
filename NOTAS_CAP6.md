@@ -195,3 +195,8 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 
 ### Tela final
 - Cinco linhas de eco e no máximo quatro notas do nariz.
+
+### Máscaras da fome
+- Novas: `k8-figado` (`k8f2` e `k8g-barriga`), `k8r-carne-fogo`, `k8r-carne-rasgar`, `k8r-carne-comer`.
+- A fome só existe aos 21 (`st.f.fomeOn`). As dez chamadas de máscara das idades de 2 a 18 saíram: os arquivos não existiam e o efeito nunca apareceria.
+- Tela com vídeo de fundo não usa máscara (o recorte é parado).
