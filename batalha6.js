@@ -92,6 +92,7 @@ window.BATALHA6 = function (root, c) {
     root.classList.add('bt-root');
     root.innerHTML = `<canvas class="bt-cv" width="${W}" height="${H}"></canvas>
       <div class="bt-leg" aria-live="polite"></div>
+      <div class="bt-tut" aria-live="polite"></div>
       <div class="bt-girar">${c.esc(bt.girar)}</div>
       <div class="bt-pads">
         <div class="bt-mov"><button class="bt-b esq" aria-label="${c.esc(bt.esq)}">◀</button><button class="bt-b dir" aria-label="${c.esc(bt.dir)}">▶</button></div>
@@ -99,6 +100,9 @@ window.BATALHA6 = function (root, c) {
       </div>`;
     const cv = root.querySelector('.bt-cv'), cx = cv.getContext('2d'), leg = root.querySelector('.bt-leg');
     const legenda = (t, ms = 2600) => { leg.textContent = c.sub(tr(t)); leg.classList.remove('on'); void leg.offsetWidth; leg.classList.add('on'); clearTimeout(legenda.t); legenda.t = setTimeout(() => leg.classList.remove('on'), ms); };
+
+    // o tutorial não é o Kronk falando: outro lugar e outra letra
+    const tutEl = root.querySelector('.bt-tut'); const tutorial = (t, ms = 5000) => { tutEl.textContent = c.sub(tr(t)); tutEl.classList.add('on'); clearTimeout(tutorial.t); tutorial.t = setTimeout(() => tutEl.classList.remove('on'), ms); };
 
     // ---------- o que o capítulo trouxe
     const fome0 = st.fome || 0, faminto = fome0 >= 60;
@@ -145,7 +149,7 @@ window.BATALHA6 = function (root, c) {
     const K = { tipo: 'kronk', x: X0, dir: 1, est: 'guarda', a: 'guarda', f: 0, t: 0, hp: hpMax, inv: 0, cai: 0, vx: 0, fol: 100, folT: 1, esqT: -9 };
     let vidas = 3;
     let furia = furia0, furiaMax = furia0, mortos = 0, golpes = 0, quedas = 0, tempo = 0, fim = false;
-    let mortosTela = 0, inimigos = [], flechas = [], parts = [], pocas = [], arcos = [], lento = 0, ensinouCheiro = false, flashB = 0, tela = 0, ondaI = 0, fase = 'luta', fila = [], seta = false, slide = 0, hitstop = 0, shake = 0, shakeM = 0, regen = 0, respT = 0, semLuta = 0, dorTela = 0;
+    let mortosOnda = 0, sentiu = false, sentiuFuria = false, avisoVida = 0, brasa = 0, inimigos = [], flechas = [], parts = [], pocas = [], arcos = [], lento = 0, ensinouCheiro = false, flashB = 0, tela = 0, ondaI = 0, fase = 'luta', fila = [], seta = false, slide = 0, hitstop = 0, shake = 0, shakeM = 0, regen = 0, respT = 0, semLuta = 0, dorTela = 0;
     const TOQ = matchMedia('(pointer: coarse)').matches; const quedasOnda = {}; let facil = 1, calma = TOQ ? 1.25 : 1, VW = W, camX = 0;
     const bgs = cfg.telas.map((s) => { const im = new Image(); im.src = s; return im; });
 
@@ -160,14 +164,16 @@ window.BATALHA6 = function (root, c) {
     // ---------- criar inimigos
     const HP = { soldado: 4, escudeiro: 4, arqueiro: 2, simon: 14 };
     function novo(tipo, i) {
-      const lado = tipo === 'arqueiro' ? 1 : (i % 3 === 2 && tela > 0 ? -1 : 1);
+      let lado = tipo === 'arqueiro' ? 1 : (i % 3 === 2 && tela > 0 ? -1 : 1);
+      // Kronk encostado na borda: quem chega entra pelo lado que tem espaço (antes ficava preso fora da tela)
+      if (tipo !== 'arqueiro') { if (lado > 0 && K.x > W - 330) lado = -1; else if (lado < 0 && K.x < 330) lado = 1; }
       const e = { hpMax: HP[tipo], tipo, x: lado > 0 ? W + 80 + i * 60 : -80 - i * 60, dir: -lado, est: 'andar', a: tipo === 'escudeiro' ? 'andar' : 'andar', f: 0, t: 0, hp: HP[tipo], timer: 1.2 + Math.random(), escudo: 0, morto: false, some: 0, flash: 0 };
       if (tipo === 'arqueiro') e.posto = W - 150;
       if (tipo === 'simon') { e.timer = 1.6; e.fase = 1; }
       return e;
     }
     function comecaOnda() {
-      const o = TELAS[tela][ondaI]; fila = o.lista.map((t, i) => ({ t, i })); o._spawn = tempo; o._ikk = false; o._dorgh = false; o._fim = false; o._lanca = false;
+      const o = TELAS[tela][ondaI]; fila = o.lista.map((t, i) => ({ t, i })); o._spawn = tempo; o._ikk = false; o._dorgh = false; o._fim = false; o._lanca = false; mortosOnda = mortos;
       if (o.lista[0] === 'simon') {
         // antes dele, o som: a mão na roda
         if (ctxA) A.sfx('rangido-roda', .75, () => A.tone(90, 1.2, 'sawtooth', .05, 0, 1.5));
@@ -393,7 +399,7 @@ window.BATALHA6 = function (root, c) {
       }
     }
     function morre(e, dir) {
-      e.morto = true; e.est = 'morre'; mortos++; mortosTela++; furia = clamp(furia + 12, 0, 100); SOM.mata();
+      e.morto = true; e.est = 'morre'; mortos++; furia = clamp(furia + 12, 0, 100); SOM.mata();
       if (e.tipo === 'simon') { e.est = 'cai'; poe(e, 'cai'); fase = 'fim'; hitstop = .45; shake = .5; shakeM = 22; flashB = 1; legenda('—', 10); return; }
       poe(e, e.tipo === 'escudeiro' ? 'apanha' : 'morre');
       e.dir = anim(e).cai === 'frente' ? dir : -dir;   // quem cai de frente cai para longe do Kronk
@@ -407,7 +413,9 @@ window.BATALHA6 = function (root, c) {
       n = Math.max(1, Math.round(n * facil));
       K.hp -= n; golpes++; furia = clamp(furia - 10, 0, 100);
       const d = Math.sign(K.x - de.x) || -K.dir;
-      sangue(K.x, CHAO - KRONK_H * .62, d); juice(true); SOM.apanha(); K.dor = .35; dorTela = 1; K.hpPerda = (K.hpPerda || 0) + n;
+      sangue(K.x, CHAO - KRONK_H * .62, d); juice(true); SOM.apanha(); K.dor = .35; dorTela = 1; avisoVida = Math.max(avisoVida, .5);
+      // o primeiro golpe da luta ensina: o mundo para um instante, a borda sangra, o traço da vida pisca
+      if (!sentiu) { sentiu = true; hitstop = Math.max(hitstop, .28); dorTela = 1.5; avisoVida = 2.6; respT = 2.6; SOM.respira(.6); if (cfg.legendas.ferido) tutorial(cfg.legendas.ferido); } K.hpPerda = (K.hpPerda || 0) + n;
       K.dir = -d || K.dir;   // vira para quem bateu
       if (K.hp <= 0) { K.est = 'cai'; poe(K, 'cai'); K.reverso = false; K.cai = 0; quedas++; return; }
       K.est = 'apanha'; poe(K, 'apanha'); K.inv = .6; empurra(K, d * 70); K.cadeia = 0;
@@ -537,17 +545,17 @@ window.BATALHA6 = function (root, c) {
       } else { K.va = 0; K.mvDir = 0; if (K.est !== 'guarda') { K.est = 'guarda'; poe(K, 'guarda'); } avanca(K, dt); }
     }
     function reergue() {
-      // a onda recomeça na mesma tela, com a fúria do começo
-      vidas--;
+      // toda queda recomeça a onda em que ele está; as ondas vencidas ficam vencidas (v6.13)
+      vidas--; mortos = mortosOnda;   // quem levanta de novo com a onda não conta duas vezes
       if (vidas <= 0) {
-        // cair de vez: recomeça a tela em que ele está, com os inimigos mais lentos (v6.12)
-        vidas = 3; ondaI = 0; mortos = Math.max(0, mortos - (mortosTela || 0)); mortosTela = 0; facil = Math.max(.5, facil - .15); calma = Math.min(1.7, calma + .15); furia = furia0; K.hp = hpMax; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = X0;
+        // a terceira queda: um respiro antes, e os inimigos mais lentos e mais fracos
+        vidas = 3; facil = Math.max(.5, facil - .15); calma = Math.min(1.7, calma + .15); furia = furia0; K.hp = hpMax; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = X0;
         inimigos = []; flechas = []; pocas = []; fase = 'chegou'; chegou = tempo; seta = false;
-        [TELAS[tela]].forEach((t) => t.forEach((o) => { o._ikk = o._dorgh = o._lanca = o._fim = false; }));
         legenda(cfg.legendas.recomeca || 'Kronk no chão. Kronk levantar. Ferro ainda estar aqui.', 3000);
         return;
       }
-      const k = chave(); quedasOnda[k] = (quedasOnda[k] || 0) + 1; facil = quedasOnda[k] >= 2 ? .6 : .8; calma = Math.min(1.7, calma + .12);
+      const k = chave(); quedasOnda[k] = (quedasOnda[k] || 0) + 1; facil = Math.min(facil, quedasOnda[k] >= 2 ? .6 : .8);   // nunca volta a ficar mais difícil
+      calma = Math.min(1.7, calma + .12);
       K.hp = hpMax; furia = furia0; K.fol = 100; K.est = 'guarda'; poe(K, 'guarda'); K.inv = 1.2; K.x = X0;
       inimigos = inimigos.filter((e) => e.morto && e.some > 0); flechas = [];
       comecaOnda();
@@ -605,7 +613,8 @@ window.BATALHA6 = function (root, c) {
       // o lugar dele na fila
       let alvoX = K.x - lado * (PARA[e.tipo] + (e.fila || 0) * 200);
       if (!(e.fila > 0)) alvoX = clamp(alvoX, 90, W - 90);   // quem luta fica dentro da tela
-      if (anda(e, alvoX, dt, e.tipo === 'escudeiro' ? 105 : 160)) return;
+      const preso = !(e.fila > 0) && (e.x > W - 90 || e.x < 90) && dist <= REACH[e.tipo] - 4;
+      if (!preso && anda(e, alvoX, dt, e.tipo === 'escudeiro' ? 105 : 160)) return;
       if (e.est !== 'guarda') { e.est = 'guarda'; poe(e, 'guarda'); }
       if (e.prox == null) proxAcao(e);
       avanca(e, dt);
@@ -646,7 +655,8 @@ window.BATALHA6 = function (root, c) {
       }
       if (e.est === 'aberto') { e.timer -= dt; avanca(e, dt); if (e.timer <= 0) { e.est = 'guarda'; poe(e, 'guarda'); e.timer = (1 + Math.random() * .7) / vel * calma; } return; }
       const sx = clamp(K.x - lado * PARA.simon, 90, W - 90);
-      if (Math.abs(sx - e.x) > 22) { if (e.a !== 'andar') poe(e, 'andar'); e.est = 'anda'; e.dir = Math.sign(sx - e.x) || lado; e.x += Math.sign(sx - e.x) * 180 * vel * dt; avanca(e, dt); return; }
+      const preso = (e.x > W - 90 || e.x < 90) && dist <= REACH.simon - 4;   // sem espaço pra voltar: luta de onde está
+      if (!preso && Math.abs(sx - e.x) > 22) { if (e.a !== 'andar') poe(e, 'andar'); e.est = 'anda'; e.dir = Math.sign(sx - e.x) || lado; e.x += Math.sign(sx - e.x) * 180 * vel * dt; avanca(e, dt); return; }
       if (e.est !== 'guarda') { e.est = 'guarda'; poe(e, 'guarda'); }
       e.timer -= dt; avanca(e, dt);
       if (e.timer <= 0 && K.est !== 'cai' && K.est !== 'levanta' && dist <= REACH.simon - 4) { e.est = 'ataca'; e.contra = false; poe(e, um(['alto', 'estocada', 'baixo'])); SOM.grito(); }
@@ -673,7 +683,7 @@ window.BATALHA6 = function (root, c) {
       if (fase === 'desliza') {
         slide += dt; K.x = W - 30 - slide * 1400;
         if (slide >= 1) {
-          tela++; ondaI = 0; mortosTela = 0; K.x = 120; fase = 'chegou'; K.hp = hpMax; K.fol = 100; inimigos = inimigos.filter(() => false); pocas = []; flechas = [];
+          tela++; ondaI = 0; K.x = 120; fase = 'chegou'; K.hp = hpMax; K.fol = 100; inimigos = inimigos.filter(() => false); pocas = []; flechas = [];
           const t0 = tempo; chegou = t0;
           if (tela === 2) setTimeout(() => { if (!fim) legenda(cfg.legendas.entra3, 3200); }, 3000);
         }
@@ -736,6 +746,7 @@ window.BATALHA6 = function (root, c) {
         cx.fillStyle = 'rgba(0,0,0,.55)'; cx.fillRect(x0 - 3, y0 - 3, w + 6, 22); cx.fillRect(x0 - 34, y0 - 3, 28, 22);
         for (let i = 0; i < 3; i++) { cx.fillStyle = i < vidas ? '#efe6d6' : 'rgba(239,230,214,.18)'; cx.fillRect(x0 - 30 + i * 8, y0, 5, 16); }
         cx.fillStyle = K.dor > 0 ? '#ffffff' : '#c0281c'; cx.fillRect(x0, y0, w * v, 7);
+        if (avisoVida > 0) { cx.strokeStyle = `rgba(255,226,173,${Math.min(1, avisoVida) * (.55 + .45 * Math.sin(tempo * 14))})`; cx.lineWidth = 3; cx.strokeRect(x0 - 5, y0 - 5, w + 10, 17); }
         cx.fillStyle = K.folPisca > 0 ? (Math.floor(K.folPisca * 16) % 2 ? '#ff6a3a' : '#5a1a0a') : f < .34 ? '#c8643a' : '#e8c874';
         cx.fillRect(x0, y0 + 10, w * f, 6);
         if (K.folGanho > 0) { cx.fillStyle = `rgba(255,240,200,${K.folGanho})`; cx.fillRect(x0, y0 + 9, w * f, 8); }
@@ -773,12 +784,13 @@ window.BATALHA6 = function (root, c) {
       if (seta) { const a = .5 + .5 * Math.sin(tempo * 6); cx.fillStyle = `rgba(255,226,173,${a})`; cx.font = 'bold 96px serif'; cx.textAlign = 'right'; cx.fillText('→', VW - 40, H * .42); cx.textAlign = 'left'; }
       // a vida: a borda escurece e avermelha
       const vida = clamp(K.hp / hpMax, 0, 1);
-      if (vida < 1) { const g = cx.createRadialGradient(VW / 2, H / 2, H * (.35 + vida * .4), VW / 2, H / 2, VW * .65); g.addColorStop(0, 'rgba(60,0,0,0)'); g.addColorStop(1, `rgba(70,0,0,${(1 - vida) * .85})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
+      if (vida < 1) { const g = cx.createRadialGradient(VW / 2, H / 2, H * (.2 + vida * .38), VW / 2, H / 2, VW * .62); g.addColorStop(0, 'rgba(60,0,0,0)'); g.addColorStop(1, `rgba(${Math.round(120 - 50 * (1 - vida))},0,0,${.16 + (1 - vida) * .69})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
       // a fúria: esquenta; no alto, a visão fecha em túnel
       if (furia >= 50) { cx.fillStyle = `rgba(150,40,10,${(furia - 50) / 50 * .16})`; cx.fillRect(0, 0, VW, H); }
       if (furia >= 80) { const g = cx.createRadialGradient(VW / 2, H * .55, H * .32, VW / 2, H * .55, VW * .55); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.78)'); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
+      if (brasa > 0) { cx.fillStyle = `rgba(230,110,30,${brasa * .34})`; cx.fillRect(0, 0, VW, H); }
       if (lento > 0) { cx.fillStyle = `rgba(20,30,40,${lento * .35})`; cx.fillRect(0, 0, VW, H); }
-      if (dorTela > 0) { const g = cx.createRadialGradient(VW / 2, H / 2, H * .25, VW / 2, H / 2, VW * .6); g.addColorStop(0, 'rgba(160,0,0,0)'); g.addColorStop(1, `rgba(170,0,0,${dorTela * .6})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
+      if (dorTela > 0) { const g = cx.createRadialGradient(VW / 2, H / 2, H * .25, VW / 2, H / 2, VW * .6); g.addColorStop(0, 'rgba(160,0,0,0)'); g.addColorStop(1, `rgba(170,0,0,${Math.min(.68, dorTela * .6)})`); cx.fillStyle = g; cx.fillRect(0, 0, VW, H); }
       if (flashB > 0) { cx.fillStyle = `rgba(255,245,230,${flashB * .7})`; cx.fillRect(0, 0, VW, H); }
       if (fase === 'fim') { cx.fillStyle = `rgba(0,0,0,${clamp(fimT / 2.2, 0, 1)})`; cx.fillRect(0, 0, VW, H); }
     }
@@ -826,6 +838,8 @@ window.BATALHA6 = function (root, c) {
       semLuta = perto ? 0 : semLuta + dt;
       if (semLuta > 2) { furia = Math.max(0, furia - 3 * dt); regen += dt; if (regen >= 5 && K.hp < hpMax && K.hp > 0) { regen = 0; K.hp++; } } else regen = 0;
       furiaMax = Math.max(furiaMax, furia);
+      avisoVida = Math.max(0, avisoVida - dt); brasa = Math.max(0, brasa - dt * .9);
+      if (furia >= 80 && !sentiuFuria && fase === 'luta') { sentiuFuria = true; brasa = 1; if (cfg.legendas.furia) tutorial(cfg.legendas.furia); }
       // o som segue a vida e a fúria
       if (ctxA && lp) { const v = clamp(K.hp / hpMax, 0, 1); lp.frequency.setTargetAtTime(500 + 17500 * v * v, ctxA.currentTime, .3); if (tambG) tambG.gain.setTargetAtTime(furia >= 50 ? .25 + (furia - 50) / 50 * .35 : 0, ctxA.currentTime, .4); }
       respT -= dt; if (K.hp / hpMax < .5 && respT <= 0 && K.est !== 'cai') { respT = 2.6; SOM.respira(1 - K.hp / hpMax); }

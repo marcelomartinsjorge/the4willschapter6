@@ -200,3 +200,12 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - Novas: `k8-figado` (`k8f2` e `k8g-barriga`), `k8r-carne-fogo`, `k8r-carne-rasgar`, `k8r-carne-comer`.
 - A fome só existe aos 21 (`st.f.fomeOn`). As dez chamadas de máscara das idades de 2 a 18 saíram: os arquivos não existiam e o efeito nunca apareceria.
 - Tela com vídeo de fundo não usa máscara (o recorte é parado).
+
+## Versão 6.13.1 (22/12/2026): a batalha
+- **Recomeço por onda.** Toda queda, inclusive a terceira, volta para a onda em que o Kronk caiu. Onda vencida fica vencida.
+- A dificuldade só desce depois de uma queda; antes podia voltar a subir na onda seguinte.
+- Inimigo morto antes de uma queda não conta mais duas vezes (o número vai para a contagem nas mãos).
+- **O primeiro golpe avisa:** o mundo para um instante, a borda sangra, a respiração soa, o traço da vida pisca. A borda vermelha ficou mais visível com pouco dano.
+- **Fúria alta (80):** clarão quente na primeira vez.
+- **Conserto:** com o Kronk encostado na borda, quem entrava ficava preso fora da tela, sem atacar (o Simon também). Agora entra pelo lado livre.
+- **Tutorial fora do personagem:** a tela antes da luta explica vida, fôlego, borda vermelha e fúria. Na luta, dois avisos (`legendas.ferido`, `legendas.furia`) saem no alto, em `.bt-tut`, com letra diferente da fala do Kronk. Explicação de tela nunca é legenda do Kronk.

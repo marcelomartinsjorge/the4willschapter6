@@ -550,3 +550,9 @@ p .maos i svg { width: 100%; height: 100%; fill: currentColor; }
 .fr-tag.fr-ao-lado.on, .fr-tag.fr-ao-lado.baixo.on { transform: translate(52px, -50%) scale(1); }
 .fr-tag.fr-ao-lado.fr-esq, .fr-tag.fr-ao-lado.baixo.fr-esq { transform: translate(calc(-100% - 52px), -50%) scale(.85); }
 .fr-tag.fr-ao-lado.fr-esq.on, .fr-tag.fr-ao-lado.baixo.fr-esq.on { transform: translate(calc(-100% - 52px), -50%) scale(1); }
+
+/* batalha: tutorial fora do personagem */
+.bt-tut { position: absolute; left: 50%; top: calc(64px + env(safe-area-inset-top,0px)); transform: translateX(-50%); width: max-content; max-width: min(88vw, 620px); padding: 9px 16px; border-left: 3px solid #e8c874; background: rgba(8,8,10,.86); font-family: var(--sans); font-size: 14px; line-height: 1.45; color: #f2efe8; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 5; }
+.bt-tut.on { opacity: 1; }
+.dica { white-space: pre-line; }
+.bt-b.esquiva { font-size: 10px; letter-spacing: .02em; padding: 0; }
