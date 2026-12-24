@@ -125,7 +125,7 @@ window.LIVRO_UI = {
     gesto: { faro: 'O nariz investiga', quieto: 'Segure o ar', tocha: 'Segure quando a luz vier', olhar: 'Toque no que brilha', treino: 'Abrir não é vir', carne: 'Arraste a carne', seguro: 'Puxe', batalha: 'Ninguém te segura.' },
     gestoSub: { faro: 'segure onde a fumaça nasce · fique para as camadas de baixo', quieto: 'solte com barulho, segure no silêncio', tocha: 'solte quando a luz passar', olhar: 'cada coisa tem um cheiro', treino: 'bata quando ela abrir e vier · se abrir e ficar, é isca', carne: 'para onde ela vai', seguro: 'arraste para cima', batalha: () => (matchMedia('(pointer: coarse)').matches ? 'andar ◀ ▶ · toque para bater · segure e solte para o pesado · esquivar · bater cansa' : 'andar A D · bater J ou clique · segure e solte: pesado · esquivar: espaço · bater cansa') },
     teclaSeg: 'ou segure espaço', comecar: 'Toque para começar',
-    coverEye: 'As Quatro Vontades · Livro I · Capítulo VI', coverLede: 'Nasceu no dia comido. Todo mundo esperou. Ele comeu primeiro, a vida inteira.', coverGo: 'Entrar na Pira', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones. Avance com o botão, com a seta → ou deslizando para o lado.',
+    coverEye: 'As Quatro Vontades · Livro I · Capítulo VI', coverLede: 'Nasceu no dia comido. Todo mundo esperou. Ele comeu primeiro, a vida inteira.', coverGo: 'Entrar na Pira', coverCont: 'Continuar de onde parei', coverRestart: 'Começar do início', coverHint: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela ou com as teclas →, Espaço ou Enter.', coverHintT: 'Use fones para uma experiência melhor. Leia com atenção, no seu tempo. Avance deslizando a tela.', rotSom: 'Som', rotReset: 'Recomeçar o capítulo', rotFechar: 'Fechar', rotNariz: 'O nariz do Kronk',
     confirm: 'Recomeçar o capítulo? Suas escolhas serão apagadas.', capN: 'Capítulo VI', fimCap: 'Fim do Capítulo VI', ficou: 'O que ficou na areia', suas: 'O que você escolheu', reler: 'Reler e escolher diferente', mesmo: (p) => `${p}% dos leitores fizeram o mesmo`,
     pontos: 'Pontuação do capítulo', jornada: 'Jornada (Capítulos I a VI)', posicao: (p, n) => `${p}º de ${n} leitores`, semCap1: 'Jogue os capítulos anteriores neste navegador para somar a jornada.',
     pts: { faro: 'O faro', treino: 'O treino', quieto: 'Quieto', batalha: 'As Goelas', antes: 'Capítulos I a V' },
@@ -151,7 +151,7 @@ window.LIVRO_UI = {
     gesto: { faro: 'The nose investigates', quieto: 'Hold your breath', tocha: 'Hold when the light comes', olhar: 'Touch what glows', treino: 'Opening is not coming', carne: 'Drag the meat', seguro: 'Pull', batalha: 'Nobody holds you back.' },
     gestoSub: { faro: 'hold where the smoke is born · stay for the deeper layers', quieto: 'let go in the noise, hold in the silence', tocha: 'let go when the light passes', olhar: 'every thing has a smell', treino: 'strike when she opens and comes · if she opens and stays, it is bait', carne: 'where it goes', seguro: 'drag upward', batalha: () => (matchMedia('(pointer: coarse)').matches ? 'walk ◀ ▶ · tap to strike · hold and release for heavy · dodge · striking tires' : 'walk A D · strike J or click · hold and release: heavy · dodge: space · striking tires') },
     teclaSeg: 'or hold space', comecar: 'Tap to begin',
-    coverEye: 'The Four Wills · Book I · Chapter VI', coverLede: 'He was born on the eaten day. Everyone waited. He ate first, his whole life.', coverGo: 'Walk into the Pyre', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones. Move on with the button, the → key, or a swipe.',
+    coverEye: 'The Four Wills · Book I · Chapter VI', coverLede: 'He was born on the eaten day. Everyone waited. He ate first, his whole life.', coverGo: 'Walk into the Pyre', coverCont: 'Continue where I left off', coverRestart: 'Start from the beginning', coverHint: 'Wear headphones for a better experience. Read closely, at your own pace. Move on by swiping, or with the →, Space or Enter keys.', coverHintT: 'Wear headphones for a better experience. Read closely, at your own pace. Swipe to move on.', rotSom: 'Sound', rotReset: 'Restart the chapter', rotFechar: 'Close', rotNariz: 'Kronk’s nose',
     confirm: 'Restart the chapter? Your choices will be erased.', capN: 'Chapter VI', fimCap: 'End of Chapter VI', ficou: 'What the sand kept', suas: 'What you chose', reler: 'Read again and choose differently', mesmo: (p) => `${p}% of readers did the same`,
     pontos: 'Chapter score', jornada: 'Journey (Chapters I to VI)', posicao: (p, n) => `#${p} of ${n} readers`, semCap1: 'Play the earlier chapters in this browser to add up the journey.',
     pts: { faro: 'The nose', treino: 'The training', quieto: 'Still', batalha: 'The Gullets', antes: 'Chapters I to V' },
@@ -314,10 +314,29 @@ window.LIVRO = {
   // a batalha (k8t): ver batalha6.js
   batalha: {
     telas: [IMG('batalha/tela1'), IMG('batalha/tela2'), IMG('batalha/tela3')],
+    // a voz do Kronk na luta: assets/audio/batalha/voz-<id>.mp3 (sem o arquivo, a fala não toca nem aparece)
+    vozes: [
+      { id: 'fraco', quando: 'mata', t: T('HOMEM FRACO.', 'MAN WEAK.') },
+      { id: 'mole', quando: 'mata', t: T('DENTRO DO FERRO, MOLE.', 'INSIDE IRON, SOFT.') },
+      { id: 'mais-um', quando: 'mata', t: T('MAIS UM.', 'ONE MORE.') },
+      { id: 'segurar', quando: 'mata', t: T('NINGUÉM SEGURAR KRONK.', 'NOBODY HOLD KRONK.') },
+      { id: 'matar-todos', quando: 'mata', se: (st, x) => x.mortos >= 4, t: T('KRONK MATAR TODOS.', 'KRONK KILL ALL.') },
+      { id: 'maior', quando: 'mata', se: (st) => (st.acredita || 0) > 0, t: T('KRONK SER O MAIOR.', 'KRONK BE THE BIGGEST.') },
+      { id: 'num-saber', quando: 'mata', se: (st) => (st.acredita || 0) < 0, t: T('MAIOR, KRONK NUM SABER. FORTE, KRONK SABER.', 'BIGGEST, KRONK NOT KNOW. STRONG, KRONK KNOW.') },
+      { id: 'quebrar', quando: 'mata', se: (st, x) => x.tipo === 'escudeiro', t: T('FERRO QUEBRAR.', 'IRON BREAK.') },
+      { id: 'flecha', quando: 'mata', se: (st, x) => x.tipo === 'arqueiro', t: T('FLECHA ACABAR. KRONK CHEGAR.', 'ARROWS FINISH. KRONK COME.') },
+      { id: 'fome', quando: 'mata', se: (st, x) => x.fome >= 60, t: T('KRONK TER FOME. SAIR DA FRENTE.', 'KRONK HUNGRY. MOVE.') },
+      { id: 'num-ter-proximo', quando: 'tela1', t: T('NUM TER PRÓXIMO.', 'NO NEXT.') },
+      { id: 'agua', quando: 'tela2', t: T('ÁGUA SER DOS GRAKH.', 'WATER BE GRAKH.') },
+      { id: 'cade', quando: 'antes-simon', t: T('CADÊ O PRÓXIMO?', 'WHERE NEXT ONE?') },
+      { id: 'levantar', quando: 'levanta', t: T('KRONK LEVANTAR.', 'KRONK GET UP.') },
+      { id: 'chao', quando: 'levanta', t: T('CHÃO NUM SEGURAR KRONK.', 'GROUND NOT HOLD KRONK.') },
+      { id: 'mais-ferro', quando: 'furia', t: T('MAIS. MAIS FERRO.', 'MORE. MORE IRON.') },
+    ],
     legendas: {
       sai1: T('Vir mais ferro.', 'More iron come.'),
       sai2: T('Grakh urrar longe. Menos urro.', 'Grakh roar far. Less roar.'),
-      entra3: T('Corneta do Pira. Chamar de volta. Kronk num voltar.', 'Horn of Pyre. Call back. Kronk not go back.'),
+      entra3: T('Corneta da Pira. Chamar de volta. Kronk num voltar.', 'Horn of Pyre. Call back. Kronk not go back.'),
       ikk: T('Ikk.', 'Ikk.'), dorgh: T('Dorgh.', 'Dorgh.'),
       cheiro: T('Suor frio subir. Ferro ir bater.', 'Cold sweat rise. Iron go strike.'),
       rangido: T('Rrrrec.', 'Kreeek.'),
@@ -341,7 +360,7 @@ window.LIVRO = {
 
     // ===================================================== PRIMEIRA IDADE · 2 secas · "Kronk"
     { id: 'i1', parte: T('2 secas', '2 dry seasons'), zona: 'festa', nevoa: NEVOA[1], fundo: { img: IMG('idade-02'), dim: .45, clima: 'brasas', foco: '60% 35%' },
-      cartao: ID(1, T('Kronk', 'Kronk'), '2 secas', '2 dry seasons', T('O Pira ainda festeja o menino que nasceu no dia comido.', 'The Pyre still feasts the boy born on the eaten day.')) },
+      cartao: ID(1, T('Kronk', 'Kronk'), '2 secas', '2 dry seasons', T('A Pira ainda festeja o menino que nasceu no dia comido.', 'The Pyre still feasts the boy born on the eaten day.')) },
 
     { id: 'k1a', zona: 'festa', nevoa: NEVOA[1], fundo: { img: IMG('k1-festa'), dim: .45, lado: 'dir', clima: 'brasas', foco: '40% 50%' },
       texto: [T('Fumaça.', 'Smoke.'), T('Gordura.', 'Fat.'), T('Mão grande.', 'Big hands.')],
@@ -444,7 +463,7 @@ window.LIVRO = {
     { id: 'k3d', zona: 'laje', nevoa: NEVOA[3], fundo: { img: IMG('k3-hessa-guarda'), dim: .5, clima: 'areia' },
       texto: [T('Hessa fechar. Hessa abrir.', 'Hessa close. Hessa open.')],
       minijogo: 'treino', mgDica: T('Bata quando ela abrir e vier. Se abrir e ficar, espere.', 'Strike when she opens and comes. If she opens and stays, wait.'),
-      depois: [{ t: T('Antes de bater, Hessa mudar cheiro. Suor. Kronk num saber o que.', 'Before hit, Hessa smell change. Sweat. Kronk not know what.'), cheiro: 'hessa-brava' }] },
+      depois: [{ t: T('Antes de bater, Hessa mudar cheiro. Suor. Kronk num saber o que.', 'Before hit, Hessa smell change. Sweat. Kronk not know what.'), cheiro: 'hessa-brava' }, T('Hessa pegar os dois pau de volta. Bater chega por hoje.', 'Hessa take both sticks back. Enough hitting today.')] },
 
     { id: 'k3e', zona: 'laje', nevoa: NEVOA[3], fundo: { img: IMG('k3-lagarto'), dim: .45, lado: 'dir', clima: 'areia' },
       texto: [
@@ -476,7 +495,7 @@ window.LIVRO = {
 
     // ===================================================== QUARTA IDADE · 11 secas · "A Primeira Fome"
     { id: 'i4', parte: T('11 secas', '11 dry seasons'), zona: 'vazio', nevoa: NEVOA[4], fundo: { img: IMG('idade-11'), dim: .45, lado: 'dir', clima: 'poeira', foco: '30% 35%' },
-      cartao: ID(4, T('A Primeira Fome', 'The First Hunger'), '11 secas', '11 dry seasons', T('A seca dura mais do que deveria. Falta caça no Pira.', 'The dry season lasts longer than it should. Game runs short in the Pyre.')) },
+      cartao: ID(4, T('A Primeira Fome', 'The First Hunger'), '11 secas', '11 dry seasons', T('A seca dura mais do que deveria. Falta caça na Pira.', 'The dry season lasts longer than it should. Game runs short in the Pyre.')) },
 
     { id: 'k4a', zona: 'vazio', nevoa: NEVOA[4], fundo: { img: IMG('k4-magro'), dim: .45, clima: 'poeira' },
       texto: [
@@ -492,9 +511,9 @@ window.LIVRO = {
         Q('ikkP', T('— Por que Kronk comer mais?', '— Why Kronk eat more?')),
       ],
       escolha: { id: 'p11', pergunta: T('Responder a Ikk', 'Answer Ikk'), opcoes: [
-        { id: 'maior', fala: true, txt: T('KRONK SER O MAIOR.', 'KRONK BE BIGGEST.'), acredita: 1, resultado: [T('Ikk olhar a carne.', 'Ikk look at meat.')] },
-        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, resultado: [T('Ikk olhar a carne.', 'Ikk look at meat.')] },
-        { id: 'dentes', gesto: true, txt: T('Mostrar os dente.', 'Show the teeth.'), af: { ikk: -1 }, aviso: AV.ikk, resultado: [T('Ikk num ir embora. Ikk olhar a carne.', 'Ikk not go. Ikk look at meat.')] },
+        { id: 'maior', fala: true, txt: T('KRONK SER O MAIOR.', 'KRONK BE THE BIGGEST.'), acredita: 1, resultado: [Q('ikkP', T('— Ikk ter fome igual.', '— Ikk hungry the same.'))] },
+        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, resultado: [T('Ikk esperar. Kronk num ter mais o que dizer.', 'Ikk wait. Kronk have no more to say.')] },
+        { id: 'dentes', gesto: true, txt: T('Mostrar os dente.', 'Show the teeth.'), af: { ikk: -1 }, aviso: AV.ikk, resultado: [T('Ikk num ir embora.', 'Ikk not go away.')] },
       ] } },
 
     { id: 'k4c', zona: 'fogo', nevoa: NEVOA[4], fundo: { img: IMG('k4-carne'), dim: .5, clima: 'brasas' },
@@ -528,7 +547,7 @@ window.LIVRO = {
 
     // ===================================================== QUINTA IDADE · 13 secas · "Atrás"
     { id: 'i5', parte: T('13 secas', '13 dry seasons'), zona: 'morro', nevoa: NEVOA[5], fundo: { img: IMG('k5-morro'), dim: .6, lado: 'dir', clima: 'poeira' },
-      cartao: ID(5, T('Atrás', 'Behind'), '13 secas', '13 dry seasons', T('O Pira vai à guerra contra Redom. O Kronk vai junto.', 'The Pyre goes to war against Redom. Kronk goes with it.')) },
+      cartao: ID(5, T('Atrás', 'Behind'), '13 secas', '13 dry seasons', T('A Pira vai à guerra contra Redom. O Kronk vai junto.', 'The Pyre goes to war against Redom. Kronk goes with it.')) },
 
     { id: 'k5a', zona: 'morro', nevoa: NEVOA[5], fundo: { img: IMG('k5-morro'), dim: .45, lado: 'dir', clima: 'poeira' },
       texto: [
@@ -581,7 +600,7 @@ window.LIVRO = {
 
     { id: 'k5e', zona: 'fogo', nevoa: NEVOA[5], fundo: { img: IMG('comer-13'), dim: .45, clima: 'brasas' },
       texto: [
-        T('Carne dos que num voltar. Grakh num jogar carne fora. Barriga. Outra barriga.', 'Meat of the ones who not come back. Grakh not waste meat. Belly. Other belly.'),
+        T('Sobrar o pedaço dos que num voltar. Grakh num jogar carne fora. Barriga. Outra barriga.', 'The share of the ones who not come back is left. Grakh not waste meat. Belly. Other belly.'),
         T('No ombro de Kronk, risco de unha. Unha dos que segurar. Corte de briga, nenhum.', 'On Kronk shoulder, scratch of nails. Nails of the ones who hold. Cut of fight, none.'),
         T('Dormir.', 'Sleep.'),
       ],
@@ -607,7 +626,7 @@ window.LIVRO = {
         T('Sangue. Mais.', 'Blood. More.'),
         { t: shaaViva(st) ? T('Num ser cheiro de Shaa dormir. Esse vir rápido. Sangue quente, tripa aberta.', 'Not smell of Shaa sleep. This one come fast. Warm blood, open gut.')
           : T('Num ser cheiro de Ghru dormir. Esse vir rápido. Sangue quente, tripa aberta.', 'Not smell of Ghru sleep. This one come fast. Warm blood, open gut.'), cheiro: 'corte' },
-        T('Num ser um. Muito. Nariz de Kronk cheio disso.', 'Not one. Many. Kronk nose full of it.'),
+        T('Muito cheiro desse. Nariz de Kronk cheio.', 'Many of this smell. Kronk nose full.'),
       ] },
 
     { id: 'k6c', zona: 'rangido', nevoa: NEVOA[6], fundo: { img: IMG('k6-goelas-tomadas'), dim: .45 },
@@ -630,9 +649,9 @@ window.LIVRO = {
         se((st) => (st.acredita || 0) <= -2, T('Dorgh dizer o que Kronk pensar. Kronk nunca dizer.', 'Dorgh say what Kronk think. Kronk never say.')),
       ],
       escolha: { id: 'k16', pergunta: T('Diante de Dorgh', 'Facing Dorgh'), opcoes: [
-        { id: 'levantar', gesto: true, txt: T('Levantar.', 'Stand up.'), af: { dorgh: -1, velho: 1 }, aviso: AV.dorgh, resultado: [T('Kronk levantar. Kronk uma cabeça mais alto que Dorgh. Dorgh num recuar. Hessa pôr a mão entre os dois.', 'Kronk stand. Kronk one head taller than Dorgh. Dorgh not step back. Hessa put hand between the two.')] },
-        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, af: { dorgh: 1 }, aviso: AV.dorgh, resultado: [T('Dorgh ficar sem ter o que dizer. Dorgh ir embora.', 'Dorgh have nothing to say. Dorgh go.'), T('Dorgh cheirar sangue e outra coisa. Kronk num saber o que.', 'Dorgh smell of blood and something else. Kronk not know what.')] },
-        { id: 'nao-estar', fala: true, txt: T('KRONK NUM ESTAR LÁ.', 'KRONK NOT BE THERE.'), af: { hessa: 1 }, aviso: AV.hessa, resultado: [T('Ninguém responder. Hessa olhar Kronk.', 'Nobody answer. Hessa look at Kronk.')] },
+        { id: 'levantar', gesto: true, txt: T('Levantar.', 'Stand up.'), af: { dorgh: -1, velho: 1 }, aviso: AV.dorgh, resultado: [T('Kronk levantar. Kronk uma cabeça mais alto que Dorgh. Dorgh num recuar. Hessa pôr a mão entre os dois.', 'Kronk stand. Kronk one head taller than Dorgh. Dorgh not step back. Hessa put hand between the two.'), T('Dorgh empurrar a mão de Hessa. Ir embora.', 'Dorgh push Hessa hand away. Go.')] },
+        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, af: { dorgh: 1 }, aviso: AV.dorgh, resultado: [T('Dorgh abrir a boca. Fechar. Dorgh ir embora.', 'Dorgh open mouth. Close it. Dorgh go.')] },
+        { id: 'nao-estar', fala: true, txt: T('KRONK NUM ESTAR LÁ.', 'KRONK NOT BE THERE.'), af: { hessa: 1 }, aviso: AV.hessa, resultado: [T('Ninguém responder. Dorgh ir amarrar o braço. Um por um, os outro ir também.', 'Nobody answer. Dorgh go tie his arm. One by one, the others go too.')] },
       ] } },
 
     { id: 'k6e', zona: 'rangido', nevoa: NEVOA[6] + .05, fundo: { img: IMG('comer-16'), dim: .45, clima: 'brasas' },
@@ -645,7 +664,7 @@ window.LIVRO = {
 
     // ===================================================== SÉTIMA IDADE · 18 secas · "Kronk Pequeno"
     { id: 'i7', parte: T('18 secas', '18 dry seasons'), zona: 'fogo', nevoa: NEVOA[7], fundo: { img: IMG('k7-roda'), dim: .6, lado: 'dir', clima: 'brasas' },
-      cartao: ID(7, T('Kronk Pequeno', 'Small Kronk'), '18 secas', '18 dry seasons', T('Os velhos do Pira querem filhos do Kronk.', 'The Pyre’s elders want Kronk’s sons.')) },
+      cartao: ID(7, T('Kronk Pequeno', 'Small Kronk'), '18 secas', '18 dry seasons', T('Os velhos da Pira querem filhos do Kronk.', 'The Pyre’s elders want Kronk’s sons.')) },
 
     { id: 'k7a', zona: 'fogo', nevoa: NEVOA[7], fundo: { img: IMG('k7-roda'), dim: .45, lado: 'dir', clima: 'brasas' },
       texto: [
@@ -668,14 +687,14 @@ window.LIVRO = {
         T('Cinco cria. Cinco cheiro. Kronk cheirar uma por uma.', 'Five cubs. Five smells. Kronk smell one by one.'),
         T('Leite. Leite. Leite. Leite.', 'Milk. Milk. Milk. Milk.'),
         { t: T('Uma cria cheirar igual Kronk. Mesmo suor. Mesmo couro. Pequeno.', 'One cub smell like Kronk. Same sweat. Same skin. Small.'), cheiro: 'kronk-pequeno' },
-        T('Cria ser do Pira.', 'Cub belong to Pyre.'),
+        T('Cria ser da Pira.', 'Cub belong to Pyre.'),
         T('Kronk conhecer cheiro.', 'Kronk know smell.'),
         T('Cria mamar e fazer som. Gup. Esse ser o primeiro som. Esse ser o nome.', 'Cub drink milk and make sound. Gup. That is first sound. That is name.'),
       ],
-      escolha: { id: 'gup', pergunta: T('O Pira virar as costa pras cria', 'The Pyre turns its back on the cubs'), opcoes: [
+      escolha: { id: 'gup', pergunta: T('A Pira virar as costa pras cria', 'The Pyre turns its back on the cubs'), opcoes: [
         { id: 'erguer', gesto: true, txt: T('Erguer Gup pra todo mundo ver.', 'Lift Gup up, for all to see.'), af: { gup: 1, velho: -1 }, aviso: AV.gup, resultado: [T('Os velho olhar e ir embora. A mãe rir.', 'Old ones look and go. The mother laugh.'), T('Kronk erguer Gup igual grande erguer Kronk. Ninguém gritar.', 'Kronk lift Gup like big ones lift Kronk. Nobody shout.')] },
         { id: 'ficar', gesto: true, txt: T('Cheirar Gup e ficar.', 'Smell Gup and stay.'), af: { gup: 2 }, aviso: AV.gup, resultado: [T('Kronk pôr nariz na cabeça de Gup. Ficar. Gup agarrar cabelo de Kronk. Num soltar.', 'Kronk put nose in Gup head. Stay. Gup grab Kronk hair. Not let go.')] },
-        { id: 'devolver', gesto: true, txt: T('Devolver pra mãe e ir.', 'Give back to the mother and go.'), af: { velho: 1 }, aviso: AV.velho, resultado: [T('Cria ser do Pira. Kronk ir caçar. Cheiro de Gup ir c’Kronk um pouco.', 'Cub belong to Pyre. Kronk go hunt. Smell of Gup go with Kronk a little.')] },
+        { id: 'devolver', gesto: true, txt: T('Devolver pra mãe e ir.', 'Give back to the mother and go.'), af: { velho: 1 }, aviso: AV.velho, resultado: [T('Cria ser da Pira. Kronk ir caçar. Cheiro de Gup ir c’Kronk um pouco.', 'Cub belong to Pyre. Kronk go hunt. Smell of Gup go with Kronk a little.')] },
       ] } },
 
     { id: 'k7d', zona: 'fogo', nevoa: NEVOA[7], fundo: (st) => ({ img: IMG(umBraco(st) ? 'k7-velho-um-braco' : 'k7-velho'), dim: .45 }),
@@ -687,7 +706,7 @@ window.LIVRO = {
       ],
       escolha: { id: 'p18', pergunta: T('Responder a {VELHO}', 'Answer {VELHO}'), opcoes: [
         { id: 'kronk', fala: true, txt: T('KRONK.', 'KRONK.'), acredita: 1, resultado: [Q('velho', T('— Então mostrar.', '— Then show.'))] },
-        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, af: { velho: -1 }, aviso: AV.velho, fundo: (st) => (umBraco(st) ? null : { img: IMG('k7-velho-cospe'), dim: .45 }), resultado: [T('{VELHO} cuspir na areia, perto do pé de Kronk.', '{VELHO} spit on the sand, near Kronk foot.')] },
+        { id: 'naosabe', fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, af: { velho: -1 }, aviso: AV.velho, fundo: (st) => (umBraco(st) ? null : { img: IMG('k7-velho-cospe'), dim: .45 }), resultado: [T('{VELHO} cuspir na areia, perto do pé de Kronk. Virar as costa e ir.', '{VELHO} spit on the sand, near Kronk foot. Turn his back and go.')] },
         { id: 'silencio', silencio: true, resultado: [T('{VELHO} esperar. Depois ir embora.', '{VELHO} wait. Then go.')] },
       ] } },
 
@@ -755,7 +774,7 @@ window.LIVRO = {
       texto: [
         V('D03', T('Hessa velha agora. Hessa mais velha que todo Grakh. Hessa num brigar desde a outra seca. Hessa ainda deixar a maça perto da mão.', 'Hessa old now. Hessa older than all Grakh. Hessa not fight since last dry season. Hessa still keep club near hand.')),
         Q('hessa', T('— Kronk caçar hoje. Trazer pra Hessa o melhor pedaço.', '— Kronk hunt today. Bring Hessa best piece.')),
-        T('Hessa num rir. Hessa nunca rir. Canto da boca mexer um pouco.', 'Hessa not laugh. Hessa never laugh. Corner of mouth move a little.'),
+        T('Hessa nunca rir. Canto da boca mexer um pouco.', 'Hessa never laugh. Corner of mouth move a little.'),
       ] },
 
     { id: 'k8e', zona: 'dunas', fome: 3, fundo: { video: VID('k8-dunas'), img: IMG('k8-dunas'), dim: .4, clima: 'areia' },
@@ -774,14 +793,14 @@ window.LIVRO = {
       olhar: { antes: 2, respiros: 3, dica: T('Olhe até parar.', 'Look until it stops.') },   // v6.10 · O3: o ensaio antes da Hessa e do Rangido
       escolha: { id: 'caca21', pergunta: T('A caça', 'The kill'), opcoes: [
         { id: 'comer', barriga: true, txt: T('COMER AQUI.', 'EAT HERE.'), fome: -35, resultado: [T('Kronk comer. Barriga parar de falar um pouco. Kronk comer mais. Kronk parar.', 'Kronk eat. Belly stop speak a little. Kronk eat more. Kronk stop.')] },
-        { id: 'pira', gesto: true, txt: T('Levar tudo pro fogo do Pira.', 'Take all to the Pyre fire.'), fome: 10, af: { ikk: 1, velho: 1, dorgh: 1 }, resultado: [T('Bicho nas costa de Kronk. Kronk andar. Barriga falar o caminho todo.', 'Beast on Kronk back. Kronk walk. Belly speak all the way.')] },
+        { id: 'pira', gesto: true, txt: T('Levar tudo pro fogo da Pira.', 'Take all to the Pyre fire.'), fome: 10, af: { ikk: 1, velho: 1, dorgh: 1 }, resultado: [T('Bicho nas costa de Kronk. Kronk andar. Barriga falar o caminho todo.', 'Beast on Kronk back. Kronk walk. Belly speak all the way.')] },
       ] } },
 
     // o melhor pedaço: um só ganha
     { id: 'k8f2', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-figado'), mascara: MASK('k8-figado'), dim: .45, lado: 'dir', clima: 'brasas' },
       texto: [
         se((st) => st.escolhas.caca21 === 'comer', T('Bicho ainda grande. Kronk levar o resto nas costa.', 'Beast still big. Kronk carry the rest on back.')),
-        T('Fogo do Pira. Kronk abrir o bicho c’a pedra.', 'Pyre fire. Kronk open the beast with stone.'),
+        T('Fogo da Pira. Kronk abrir o bicho c’a pedra.', 'Pyre fire. Kronk open the beast with stone.'),
         T('Fígado. Quente ainda. Cheiro de sangue limpo.', 'Liver. Still warm. Smell of clean blood.'),
         T('Melhor pedaço ir pra um só.', 'Best piece go to one only.'),
         T('Hessa na sombra da pedra. Ikk c’o arco no colo, consertando a corda. Dorgh sozinho, afiando ponta de lança.', 'Hessa in rock shade. Ikk with bow on lap, fixing the string. Dorgh alone, sharpening spear point.'),
@@ -811,12 +830,12 @@ window.LIVRO = {
         cheirar: (st) => (af(st, 'ikk') >= 2 ? T('Boca de Ikk cheirar fruta passada. Igual pequena, das onze seca. Ikk dar pra Kronk primeiro igual.', 'Ikk mouth smell old fruit. Like small one, from eleven dry seasons. Ikk give to Kronk first anyway.')
           : T('Boca de Ikk cheirar fruta passada. Igual pequena, das onze seca.', 'Ikk mouth smell old fruit. Like small one, from eleven dry seasons.')),
         opcoes: [
-        { id: 'cabelo', se: (st) => af(st, 'ikk') >= 2, gesto: true, txt: T('Tirar a areia do cabelo de Ikk.', 'Take the sand out of Ikk’s hair.'), af: { ikk: 1 }, aviso: AV.ikk, resultado: [T('Kronk tirar areia do cabelo de Ikk. Um nó. Outro nó. Ikk ficar parada.', 'Kronk take sand from Ikk hair. One knot. Other knot. Ikk stay still.'), T('Ikk soluçar outra vez. Mão de Ikk ficar no colo.', 'Ikk hiccup again. Ikk hand stay in lap.')] },
+        { id: 'cabelo', se: (st) => af(st, 'ikk') >= 2, gesto: true, txt: T('Tirar a areia do cabelo de Ikk.', 'Take the sand out of Ikk’s hair.'), af: { ikk: 1 }, aviso: AV.ikk, resultado: [T('Kronk tirar areia do cabelo de Ikk. Um nó. Outro nó. Ikk ficar parada.', 'Kronk take sand from Ikk hair. One knot. Other knot. Ikk stay still.'), T('Ikk soluçar outra vez. Cabelo ficar limpo. Ikk pegar a corda de volta.', 'Ikk hiccup again. Hair get clean. Ikk pick up the string again.')] },
         { id: 'ombro', se: (st) => af(st, 'ikk') >= 2, gesto: true, txt: T('Sentar ombro c’ombro.', 'Sit shoulder to shoulder.'), af: { ikk: 1 }, aviso: AV.ikk, resultado: [T('Ombro de Ikk pequeno do lado do braço de Kronk. Ikk num sair.', 'Ikk shoulder small next to Kronk arm. Ikk not move away.'), T('Os dois olhar o fogo até o fígado acabar.', 'The two look at fire until liver finish.')] },
         { id: 'tudo', se: (st) => af(st, 'ikk') < 2 && st.f.partilhou === 'boca', fala: true, txt: T('IKK PEQUENA. KRONK COMER TUDO.', 'IKK SMALL. KRONK EAT ALL.'), af: { ikk: 1 }, aviso: AV.ikk, resultado: [T('Ikk olhar Kronk muito tempo.', 'Ikk look at Kronk long time.'), T('Ikk comer. Devagar. Do lado de Kronk.', 'Ikk eat. Slow. Next to Kronk.')] },
         { id: 'sentar', se: (st) => af(st, 'ikk') < 2, gesto: true, txt: T('Sentar do lado.', 'Sit next to her.'), af: { ikk: 1 }, aviso: AV.ikk, resultado: [T('Kronk sentar. Ikk deixar. Ikk comer e voltar pra corda.', 'Kronk sit. Ikk let him. Ikk eat and go back to the string.')] },
         { id: 'naosabe', se: (st) => af(st, 'ikk') < 2, fala: true, txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), resultado: [T('Ikk comer. Ikk num perguntar mais.', 'Ikk eat. Ikk not ask more.')] },
-        { id: 'magra', se: (st) => af(st, 'ikk') >= 2, fala: true, txt: T('IKK COMER. IKK MAGRA.', 'IKK EAT. IKK THIN.'), resultado: [T('Ikk comer. Olhando Kronk o tempo todo.', 'Ikk eat. Looking at Kronk all the time.')] },
+        { id: 'magra', se: (st) => af(st, 'ikk') >= 2, fala: true, txt: T('IKK COMER. IKK MAGRA.', 'IKK EAT. IKK THIN.'), resultado: [T('Ikk comer tudo. Lamber o dedo. Voltar pra corda.', 'Ikk eat all. Lick finger. Go back to the string.')] },
       ] } },
 
     { id: 'k8g-dorgh', se: (st) => st.escolhas.melhor21 === 'dorgh', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-dorgh'), dim: .45, lado: 'dir', clima: 'brasas' },
@@ -840,7 +859,7 @@ window.LIVRO = {
       texto: [
         T('Kronk comer o fígado ali, na frente do fogo. Quente. Barriga quieta um pouco.', 'Kronk eat liver right there, in front of fire. Warm. Belly quiet a little.'),
         T('{VELHO} fazer sim c’a cabeça. Igual quando Kronk pequeno.', '{VELHO} nod. Like when Kronk small.'),
-        T('Ikk olhar. Dorgh olhar. Hessa, na sombra, fechar o olho.', 'Ikk look. Dorgh look. Hessa, in shade, close eyes.'),
+        T('Pedra de Dorgh parar. Hessa, na sombra, fechar o olho.', 'Dorgh stone stop. Hessa, in shade, close eyes.'),
       ] },
 
     { id: 'k8g', se: (st) => !st.escolhas.melhor21 || st.escolhas.melhor21 === 'hessa', zona: 'fogo', fome: 3, fundo: { img: IMG('k8-ritual'), dim: .45, lado: 'dir', clima: 'brasas', mascara: MASK('k8-ritual') },
@@ -882,16 +901,16 @@ window.LIVRO = {
         T('Hessa num levantar.', 'Hessa not stand.'),
         Q('hessa', T('— Grakh morrer.', '— Grakh die.')),
         Q('dorgh', T('— Grakh morrer de sede igual.', '— Grakh die of thirst same.')),
-        T('Dorgh olhar Kronk.', 'Dorgh look at Kronk.'),
+        T('Dorgh virar pra Kronk.', 'Dorgh turn to Kronk.'),
         Q('dorgh', T('— Maior ir na frente. Pira ganhar.', '— Biggest go in front. Pyre win.')),
         Object.assign({ sente: 'medo' }, V('D09', T('Dorgh dizer isso e suor mudar. Suor frio, rápido. Kronk cheirar isso antes. Nos pequeno debaixo do couro, quando ferro andar.', 'Dorgh say this and sweat change. Cold sweat, fast. Kronk smell this before. On small ones under hide, when iron walk.'))),
         { t: T('Todo mundo olhar Kronk.', 'All look at Kronk.'), cheiro: 'dorgh-noite' },
       ],
       escolha: { id: 'conselho', pergunta: T('O fogo do conselho', 'The council fire'), opcoes: [
-        { id: 'ir', fala: true, voz: 'C-ir', txt: T('IR.', 'GO.'), af: { dorgh: 2, hessa: -1 }, acredita: 1, aviso: AV.dorgh, resultado: [T('Dorgh bater o punho na areia. Metade da roda também.', 'Dorgh hit the sand with fist. Half the ring too.')] },
-        { id: 'hessa', fala: true, txt: T('HESSA DIZER NÃO.', 'HESSA SAY NO.'), af: { hessa: 1, dorgh: -1 }, aviso: AV.hessa, resultado: [T('Dorgh sentar. Dorgh olhar o fogo.', 'Dorgh sit. Dorgh look at fire.')] },
-        { id: 'suor', fala: true, txt: T('DORGH CHEIRAR SUOR FRIO.', 'DORGH SMELL OF COLD SWEAT.'), af: { dorgh: -2, velho: 1, hessa: 1 }, aviso: AV.dorgh, resultado: [T('A roda ficar quieta. Dorgh num responder.', 'The ring go quiet. Dorgh not answer.'), T('{VELHO} rir. Sem som.', '{VELHO} laugh. No sound.')] },
-        { id: 'comer', barriga: true, txt: T('COMER PRIMEIRO.', 'EAT FIRST.'), af: { velho: -1 }, aviso: AV.velho, resultado: [T('Alguém rir. Depois a roda rir. Risada magra.', 'Someone laugh. Then the ring laugh. Thin laugh.'), T('Kronk num saber por que rir. Barriga saber.', 'Kronk not know why they laugh. Belly know.')] },
+        { id: 'ir', fala: true, voz: 'C-ir', txt: T('IR.', 'GO.'), af: { dorgh: 2, hessa: -1 }, acredita: 1, aviso: AV.dorgh, resultado: [T('Dorgh bater o punho na areia. Metade da roda também.', 'Dorgh hit the sand with fist. Half the ring too.'), T('Hessa jogar areia no fogo.', 'Hessa throw sand on the fire.'), Q('hessa', T('— Hoje, não.', '— Not today.')), T('Roda acabar. Cada um ir pro seu fogo.', 'Ring finish. Each one go to own fire.')] },
+        { id: 'hessa', fala: true, txt: T('HESSA DIZER NÃO.', 'HESSA SAY NO.'), af: { hessa: 1, dorgh: -1 }, aviso: AV.hessa, resultado: [T('Dorgh sentar. Dorgh olhar o fogo.', 'Dorgh sit. Dorgh look at fire.'), T('Hessa jogar areia no fogo.', 'Hessa throw sand on the fire.'), Q('hessa', T('— Hoje, não.', '— Not today.')), T('Roda acabar. Cada um ir pro seu fogo.', 'Ring finish. Each one go to own fire.')] },
+        { id: 'suor', fala: true, txt: T('DORGH CHEIRAR SUOR FRIO.', 'DORGH SMELL OF COLD SWEAT.'), af: { dorgh: -2, velho: 1, hessa: 1 }, aviso: AV.dorgh, resultado: [T('A roda ficar quieta. Dorgh num responder.', 'The ring go quiet. Dorgh not answer.'), T('{VELHO} rir. Sem som.', '{VELHO} laugh. No sound.'), T('Hessa jogar areia no fogo.', 'Hessa throw sand on the fire.'), Q('hessa', T('— Hoje, não.', '— Not today.')), T('Roda acabar. Cada um ir pro seu fogo.', 'Ring finish. Each one go to own fire.')] },
+        { id: 'comer', barriga: true, txt: T('COMER PRIMEIRO.', 'EAT FIRST.'), af: { velho: -1 }, aviso: AV.velho, resultado: [T('Alguém rir. Depois a roda rir. Risada magra.', 'Someone laugh. Then the ring laugh. Thin laugh.'), T('Barriga de Kronk roncar junto.', 'Kronk belly growl along.'), T('Hessa jogar areia no fogo.', 'Hessa throw sand on the fire.'), Q('hessa', T('— Hoje, não.', '— Not today.')), T('Roda acabar. Cada um ir pro seu fogo.', 'Ring finish. Each one go to own fire.')] },
       ] } },
 
     { id: 'k8i', zona: 'deserto', fome: 3, fundo: { img: IMG('k8-noite'), dim: .45, lado: 'dir', clima: 'estrelas' },
@@ -919,7 +938,7 @@ window.LIVRO = {
         patrulha: [T('Kronk cavar. Água vir. Cavalo vir também. Ferro no cavalo. Kronk correr. Pequeno correr.', 'Kronk dig. Water come. Horse come too. Iron on horse. Kronk run. Small ones run.')],
       }[st.f.agua || 'boa']),
       escolha: { id: 'agua21', se: (st) => st.f.agua === 'boa', pergunta: T('A água', 'The water'), opcoes: [
-        { id: 'chamar', gesto: true, txt: T('Chamar o Pira.', 'Call the Pyre.'), af: { ikk: 1, velho: 1, dorgh: 1 }, resultado: [T('Kronk urrar. Pira vir. Pira beber. Pira olhar Kronk diferente.', 'Kronk roar. Pyre come. Pyre drink. Pyre look at Kronk different.')] },
+        { id: 'chamar', gesto: true, txt: T('Chamar a Pira.', 'Call the Pyre.'), af: { ikk: 1, velho: 1, dorgh: 1 }, resultado: [T('Kronk urrar. Pira vir. Pequeno beber primeiro. Grande depois. Ninguém empurrar.', 'Kronk roar. Pyre come. Small ones drink first. Big ones after. Nobody push.')] },
         { id: 'odre', gesto: true, txt: T('Encher o odre pra Hessa.', 'Fill the skin for Hessa.'), af: { hessa: 1 }, aviso: AV.hessa, resultado: [T('Kronk encher o odre antes de chamar os outro.', 'Kronk fill the skin before calling the others.')] },
         { id: 'beber', barriga: true, txt: T('BEBER.', 'DRINK.'), fome: -25, resultado: [T('Kronk beber até barriga pesar. Depois chamar os outro.', 'Kronk drink until belly heavy. Then call the others.')] },
       ] } },
@@ -1015,7 +1034,7 @@ window.LIVRO = {
       escolha: { id: 'torta21', pergunta: T('Responder a Hessa', 'Answer Hessa'), opcoes: [
         { id: 'igual', fala: true, txt: T('KRONK IGUAL.', 'KRONK SAME.'), resultado: [T('Canto da boca de Hessa mexer.', 'Corner of Hessa mouth move.')] },
         { id: 'torta', fala: true, txt: T('HESSA SER…', 'HESSA BE…'), resultado: [T('Palavra num vir. Kronk num ter palavra pra isso.', 'Word not come. Kronk not have word for this.')] },
-        { id: 'silencio', silencio: true, resultado: [T('Kronk num dizer. Hessa olhar Kronk.', 'Kronk not say. Hessa look at Kronk.')] },
+        { id: 'silencio', silencio: true, resultado: [T('Kronk num dizer. Kronk chegar mais perto.', 'Kronk not say. Kronk come closer.')] },
       ] } },
 
     { id: 'k8p', zona: 'frio', fundo: { video: VID('k8-hessa'), img: IMG('k8-hessa'), dim: .55, foco: '50% 60%' },
@@ -1037,7 +1056,7 @@ window.LIVRO = {
 
     { id: 'k8q', zona: 'frio', fundo: { img: IMG('k8-mao-hessa'), dim: .45, mascara: MASK('k8-mao-hessa') },
       texto: (st) => (temCarne21(st) ? [
-        T('Carne de Hessa. Kronk segurar carne.', 'Meat of Hessa. Kronk hold meat.'),
+        T('A carne ainda estar na mão de Hessa. Hessa num comer. Kronk pegar.', 'The meat still in Hessa hand. Hessa not eat it. Kronk take it.'),
         V('D23', T('Boca num abrir.', 'Mouth not open.')),
       ] : [T('Mão de Hessa. Kronk segurar.', 'Hand of Hessa. Kronk hold.')]),
       comer: { vazio: true, escurece: true } },
@@ -1053,7 +1072,7 @@ window.LIVRO = {
         V('D25', T('Ninguém segurar Kronk atrás hoje.', 'Nobody hold Kronk back today.')),
       ],
       // v6.10 · T6: a carne que a Hessa não rasgou (k8q). Só se ela ficou com a carne.
-      escolha: { id: 'carne21', se: temCarne21, pergunta: T('A carne de Hessa', 'Hessa meat'), opcoes: [
+      escolha: { id: 'carne21', se: temCarne21, pergunta: T('A carne que Hessa num comer', 'The meat Hessa not eat'), opcoes: [
         { id: 'fogo', gesto: true, txt: T('Pôr a carne no fogo c’Hessa.', 'Put the meat in the fire with Hessa.'), fundo: { img: IMG('k8r-carne-fogo'), mascara: MASK('k8r-carne-fogo'), dim: .4, lado: 'dir', clima: 'brasas' },
           resultado: [T('Carne queimar c’Hessa. Cheiro igual. Kronk num saber qual ser qual.', 'Meat burn with Hessa. Same smell. Kronk not know which be which.')] },
         { id: 'rasgar', se: (st) => af(st, 'gup') >= 1, gesto: true, txt: T('Rasgar em dois. Metade pra Gup.', 'Tear in two. Half for Gup.'), fome: -10, af: { gup: 1 }, aviso: AV.gup, fundo: { img: IMG('k8r-carne-rasgar'), mascara: MASK('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
@@ -1061,7 +1080,7 @@ window.LIVRO = {
         { id: 'rasgar', se: (st) => af(st, 'gup') < 1, gesto: true, txt: T('Rasgar em dois. Metade pra um pequeno.', 'Tear in two. Half for a small one.'), fome: -10, fundo: { img: IMG('k8r-carne-rasgar'), mascara: MASK('k8r-carne-rasgar'), dim: .4, lado: 'dir', clima: 'brasas' },
           resultado: [{ t: T('Kronk rasgar. Igual Hessa. Pequeno olhar a metade. Pegar. Correr.', 'Kronk tear. Like Hessa. Small one look at the half. Take. Run.'), sente: 'dar' }, T('Kronk comer a outra metade. Boca abrir.', 'Kronk eat the other half. Mouth open.')] },
         { id: 'comer', barriga: true, txt: T('COMER.', 'EAT.'), fome: -35, af: { velho: 1 }, aviso: AV.velho, fundo: { img: IMG('k8r-carne-comer'), mascara: MASK('k8r-carne-comer'), dim: .4, clima: 'brasas' },
-          resultado: [T('Kronk comer a carne de Hessa. Toda. Barriga quieta.', 'Kronk eat Hessa meat. All. Belly quiet.'), T('{VELHO} fazer sim c’a cabeça.', '{VELHO} nod head.')] },
+          resultado: [T('Kronk comer a carne que Hessa num comer. Toda. Barriga quieta.', 'Kronk eat the meat Hessa not eat. All. Belly quiet.'), T('{VELHO} fazer sim c’a cabeça.', '{VELHO} nod head.')] },
       ] } },
 
     // antes das Goelas: o tempo de um fogo pequeno apagar
@@ -1126,7 +1145,7 @@ window.LIVRO = {
         se(alta, T('§GRRUM.', '§GRRUM.')),
         se(alta, T('Barriga vazia. Braço cheio.', 'Belly empty. Arms full.')),
         T('Pira andar pras Goelas.', 'Pyre walk to the Gullets.'),
-        // v6.11 · D28: o Gup agarra a perna quando o Pira começa a andar (agora a partir de af.gup ≥ 1)
+        // v6.11 · D28: o Gup agarra a perna quando a Pira começa a andar (agora a partir de af.gup ≥ 1)
         se((st) => af(st, 'gup') >= 1, T('Gup agarrar perna de Kronk. Mãe puxar Gup. Gup num soltar.', 'Gup hold Kronk leg. Mother pull Gup. Gup not let go.')),
       ],
       escolha: { id: 'gupperna', se: (st) => af(st, 'gup') >= 1, pergunta: T('Gup na perna', 'Gup on your leg'), opcoes: [
@@ -1152,7 +1171,7 @@ window.LIVRO = {
       escolha: { id: 'rangido', pergunta: T('O Rangido', 'The Creak'), opcoes: [
         { id: 'olhar', gesto: true, txt: T('Olhar até parar.', 'Look until it stops.'), depois: 'olhar', aviso: AV.pira,
           resultado: (st) => [
-            T('Kronk ajoelhar. Homem olhar Kronk. Homem num desviar o olho.', 'Kronk kneel. Man look at Kronk. Man not look away.'),
+            T('Kronk ajoelhar. Homem olhar Kronk no olho.', 'Kronk kneel. Man look Kronk in the eye.'),
             T('Mão do homem ir pro peito. Dois dedo. Bater uma vez.', 'Man hand go to chest. Two fingers. Hit one time.'),
             T('Num bater outra.', 'Not hit again.'),
             { t: T('Kronk olhar até parar.', 'Kronk look until it stop.'), voz: 'D28', cheiro: 'corte' },
@@ -1174,12 +1193,12 @@ window.LIVRO = {
     { id: 'k8v', zona: 'deserto', fundo: { video: VID('k8-recuo'), img: IMG('k8-recuo'), dim: .45, clima: 'poeira' },
       sons: [{ sfx: 'choro-grakh2', p: 2, v: .45 }],
       texto: [
-        T('Corneta do Pira chamar de volta. Grakh correr. Água ficar c’o ferro.', 'Horn of Pyre call back. Grakh run. Water stay with iron.'),
+        T('Corneta da Pira chamar de volta. Grakh correr. Água ficar c’o ferro.', 'Horn of Pyre call back. Grakh run. Water stay with iron.'),
         T('Muito Grakh num voltar.', 'Many Grakh not come back.'),
         se((st) => !golpes(st), T('Kronk num ter corte. Nem hoje.', 'Kronk not have cut. Not even today.')),   // v6.10 · T7
         se((st) => !dorghVivo(st), T('Dorgh num voltar.', 'Dorgh not come back.')),
         se(dorghVivo, T('Dorgh voltar c’Kronk. Dorgh cheirar sangue. Suor frio, não.', 'Dorgh come back with Kronk. Dorgh smell of blood. Not cold sweat.')),
-        T('Grakh olhar Kronk. Num igual ontem. Igual quando Kronk pequeno, nas mão.', 'Grakh look at Kronk. Not like yesterday. Like when Kronk small, on the hands.'),
+        T('Grakh olhar Kronk igual quando Kronk pequeno, nas mão.', 'Grakh look at Kronk like when Kronk small, on the hands.'),
         se((st) => st.escolhas.rangido !== 'olhar', T('Muitos bater o pé na areia quando Kronk passar. Uma vez cada. Olhar a maça de Kronk.', 'Many stamp foot on sand when Kronk pass. One time each. Look at Kronk club.')),
         se((st) => st.escolhas.rangido === 'olhar', T('Uns bater o pé quando Kronk passar. Uns num bater. Esses ver Kronk ajoelhar pro ferro.', 'Some stamp foot when Kronk pass. Some not stamp. Those see Kronk kneel for the iron.')),
         se((st) => dorghVivo(st) && st.escolhas.rangido === 'olhar', Q('dorgh', T('— Kronk ajoelhar pro ferro.', '— Kronk kneel for the iron.'))),
@@ -1205,7 +1224,7 @@ window.LIVRO = {
         { id: 'guardar', gesto: true, txt: T('Fechar o pote.', 'Close the pot.'), resultado: [T('Kronk fechar o pote. Corte ficar aberto. Cheiro de velho ficar dentro.', 'Kronk close the pot. Cut stay open. Old one smell stay inside.')] },
       ] } },
 
-    // a volta: o Pira conta o que o Kronk derrubou. Agridoce: muitos não voltaram, e todos viram.
+    // a volta: a Pira conta o que o Kronk derrubou. Agridoce: muitos não voltaram, e todos viram.
     { id: 'k8v2', zona: 'vazio', fundo: { img: IMG('k8-fogueiras'), dim: .5, clima: 'brasas' },
       sons: [{ sfx: 'choro-grakh', p: 1, v: .4 }],
       texto: [
@@ -1227,7 +1246,7 @@ window.LIVRO = {
       ],
       // v6.11 · D25: a mãe na cinza. É do momento (D27): nenhuma opção avisa, nenhuma é cobrada depois
       escolha: { id: 'cinza21', pergunta: T('A mãe na cinza', 'The mother in the ash'), opcoes: [
-        { id: 'dizer', fala: true, txt: T('KRONK SER O MAIOR.', 'KRONK BE BIGGEST.'), acredita: 1, resultado: [T('A mãe num olhar. Cinza fria na mão dela.', 'The mother not look. Cold ash in her hand.')] },
+        { id: 'dizer', fala: true, txt: T('KRONK SER O MAIOR.', 'KRONK BE THE BIGGEST.'), acredita: 1, resultado: [T('A mãe num olhar. Cinza fria na mão dela.', 'The mother not look. Cold ash in her hand.')] },
         { id: 'torta', fala: true, txt: T('FILHO… KRONK NUM…', 'SON… KRONK NOT…'), resultado: [T('Palavra num vir. A mãe olhar Kronk. Depois olhar a cinza.', 'Word not come. The mother look at Kronk. Then look at the ash.')] },
         { id: 'sentar', gesto: true, txt: T('Sentar na cinza c’ela.', 'Sit in the ash with her.'), resultado: [T('Cinza fria. Kronk sentar. A mãe deixar.', 'Cold ash. Kronk sit. The mother let him.')] },
         { id: 'silencio', silencio: true, resultado: [T('Kronk ficar de pé. A mãe já estar na cinza.', 'Kronk stay standing. The mother already in the ash.')] },
@@ -1236,7 +1255,7 @@ window.LIVRO = {
     { id: 'k8v3', zona: 'vazio', fundo: { img: IMG('k8-fogueiras'), dim: .5, clima: 'brasas' },
       texto: [
         se((st) => af(st, 'velho') >= 1, T('{VELHO} esfregar cinza no braço de Kronk igual. Duas vez.', '{VELHO} rub ash on Kronk arm the same. Two times.')),
-        se((st) => af(st, 'velho') >= 1, T('Ninguém dizer que Kronk num ser o Maior.', 'Nobody say Kronk not be Biggest.')),
+        se((st) => af(st, 'velho') >= 1, T('Na outra guerra, uma boca dizer que Kronk num ser o Maior. Hoje, nenhuma.', 'In the other war, one mouth say Kronk not be Biggest. Today, none.')),
         se((st) => af(st, 'velho') < 1, T('{VELHO} ouvir a mãe. {VELHO} olhar o fogo apagado.', '{VELHO} hear the mother. {VELHO} look at the dead fire.')),
         se((st) => af(st, 'velho') < 1, Q('velho', T('— Kronk derrubar muito ferro. Pira perder igual.', '— Kronk bring down much iron. Pyre lose the same.'))),
         se((st) => af(st, 'velho') < 1, T('Ninguém dizer mais nada.', 'Nobody say anything more.')),
@@ -1253,7 +1272,7 @@ window.LIVRO = {
 
     { id: 'k8w', zona: 'deserto', fundo: { img: IMG('k8-ultima-noite'), dim: .45, lado: 'dir', clima: 'estrelas' },
       texto: [
-        V('D29', T('Noite. Pira sentar. Pira pouco agora. Fogueira longe uma da outra.', 'Night. Pyre sit. Pyre few now. Fires far from each other.')),
+        V('D29', T('Noite. Pira sentar. Pira pouca agora. Fogueira longe uma da outra.', 'Night. Pyre sit. Pyre few now. Fires far from each other.')),
         fx(T('Os velho falar. Uns dizer: ir pro norte. Frio lá. Grakh do gelo lá. Uns dizer: ficar. Deserto ser dos Grakh.', 'Old ones talk. Some say: go north. Cold there. Grakh of ice there. Some say: stay. Desert be Grakh.'),
           T('Os velho falar. Norte. Ficar. Falar.', 'Old ones talk. North. Stay. Talk.')),
         T('Grakh num ter palavra pra sair do deserto.', 'Grakh have no word for leave the desert.'),
@@ -1264,7 +1283,7 @@ window.LIVRO = {
         se((st) => af(st, 'gup') >= 1, Q('gup', T('— Quem ser o Maior?', '— Who be Biggest?'))),
       ],
       escolha: { id: 'p21', se: (st) => af(st, 'gup') >= 1, pergunta: T('Responder a Gup', 'Answer Gup'), opcoes: [
-        { id: 'kronk', fala: true, voz: 'C-kronk', txt: T('KRONK.', 'KRONK.'), acredita: 1, resultado: [T('Os Grakh mais perto bater o pé.', 'The nearest Grakh stamp foot.')] },
+        { id: 'kronk', fala: true, voz: 'C-kronk', txt: T('KRONK.', 'KRONK.'), acredita: 1, resultado: [T('Os Grakh mais perto bater o pé. Gup bater também.', 'The nearest Grakh stamp foot. Gup stamp too.')] },
         { id: 'naosabe', fala: true, voz: 'C-naosabe', txt: T('KRONK NUM SABER.', 'KRONK NOT KNOW.'), acredita: -1, resultado: [T('Gup encostar o nariz no pescoço de Kronk.', 'Gup put his nose on Kronk neck.')] },
         { id: 'lua', se: (st) => adeus(st) === 'lua', fala: true, voz: 'C-lua', txt: T('DIA COMIDO SER LUA.', 'DAY EATEN BE MOON.'), flag: 'lua21', resultado: [T('Silêncio na roda. {VELHO} levantar e ir pro escuro.', 'Silence in the ring. {VELHO} get up and go into the dark.')] },
       ] } },
@@ -1314,7 +1333,7 @@ window.LIVRO = {
   resumo: (st, lang) => {
     const t = (pt) => window.LIVRO.subst(lang === 'en' && window.LIVRO_EN[pt] != null ? window.LIVRO_EN[pt] : pt, st, (x) => (lang === 'en' && window.LIVRO_EN[x] != null ? window.LIVRO_EN[x] : x));
     const a = st.acredita || 0;
-    const frase = a >= 2 ? t(T('Kronk acreditou no que lhe disseram. Na última noite, o Pira ainda acreditava.', 'Kronk believed what they told him. On the last night, the Pyre still did.'))
+    const frase = a >= 2 ? t(T('Kronk acreditou no que lhe disseram. Na última noite, a Pira ainda acreditava.', 'Kronk believed what they told him. On the last night, the Pyre still did.'))
       : a <= -2 ? t(T('Kronk nunca disse que era o Maior. Também nunca mentiu sobre isso.', 'Kronk never said he was the Biggest. He never lied about it, either.'))
         : t(T('Kronk não sabia. Disse isso, quando não sabia.', 'Kronk did not know. He said so, when he did not.'));
     const revela = {
@@ -1352,7 +1371,7 @@ window.LIVRO = {
     }
     if (st.escolhas.rangido) pilares.push({ titulo: t(T('O Rangido no chão', 'The Creak on the ground')),
       feito: st.escolhas.rangido === 'olhar' ? t(T('Você olhou até ele parar, como tinha olhado a Hessa.', 'You looked until he stopped, as you had looked at Hessa.')) : t(T('Você não deixou o bicho ferido levantar.', 'You did not let the hurt beast get up.')),
-      volta: st.escolhas.rangido === 'olhar' ? t(T('Alguns do Pira viram você se ajoelhar diante de um homem de ferro.', 'Some of the Pyre saw you kneel before a man of iron.')) : t(T('O Pira voltou olhando para a sua maça.', 'The Pyre came back looking at your club.')) });
+      volta: st.escolhas.rangido === 'olhar' ? t(T('Alguns da Pira viram você se ajoelhar diante de um homem de ferro.', 'Some of the Pyre saw you kneel before a man of iron.')) : t(T('A Pira voltou olhando para a sua maça.', 'The Pyre came back looking at your club.')) });
     const n = [];   // v6.12 · T2: até quatro notas
     n.push(dorghVivo(st) ? t(T('Dorgh: voltou com você, cheirando a sangue.', 'Dorgh: he came back with you, smelling of blood.')) : t(T('Dorgh: foi pelo outro lado.', 'Dorgh: he went by the other side.')));
     n.push(af(st, 'velho') >= 1 ? t(T('{VELHO}: “Agora. Agora o Maior vir.”', '{VELHO}: “Now. Now Biggest come.”')) : t(T('{VELHO}: contou os ferros nos dedos. “Pira perder igual.”', '{VELHO}: counted the irons on his fingers. “Pyre lose the same.”')));
@@ -1376,7 +1395,7 @@ window.LIVRO = {
     };
     const Q = {
       p7: T('Aos sete, “Quem ser o Maior?”', 'At seven, “Who be Biggest?”'), partilhou: T('Aos onze, a carne e a Ikk', 'At eleven, the meat and Ikk'), p13: T('Aos treze, “Maior lutar quando?”', 'At thirteen, “Biggest fight when?”'),
-      gup: T('Aos dezoito, Gup', 'At eighteen, Gup'), conselho: T('O fogo do conselho', 'The council fire'), melhor21: T('O melhor pedaço do bicho', 'The best piece of the beast'), visita: T('Antes das Goelas', 'Before the Gullets'), carne21: T('A carne da Hessa', 'Hessa’s meat'), posto: T('No posto, à noite', 'At the outpost, at night'), morte: T('“Hessa morrer?”', '“Hessa die?”'), rangido: T('O Rangido no chão', 'The Creak on the ground'),
+      gup: T('Aos dezoito, Gup', 'At eighteen, Gup'), conselho: T('O fogo do conselho', 'The council fire'), melhor21: T('O melhor pedaço do bicho', 'The best piece of the beast'), visita: T('Antes das Goelas', 'Before the Gullets'), carne21: T('A carne que a Hessa não comeu', 'The meat Hessa did not eat'), posto: T('No posto, à noite', 'At the outpost, at night'), morte: T('“Hessa morrer?”', '“Hessa die?”'), rangido: T('O Rangido no chão', 'The Creak on the ground'),
     };
     const linhas = [];
     const val = { gup: st.escolhas.gup, posto: st.escolhas.posto, morte: st.escolhas.morte, carne21: st.escolhas.carne21, visita: st.escolhas.visita };   // v6.12 · T1: só as decisões de peso

@@ -837,16 +837,23 @@ addEventListener('keydown', (e) => {
   if (document.body.classList.contains('mg-on') || !$('#cover').classList.contains('hide')) return;
   if ($('#codex').classList.contains('show') || $('#narizModal').classList.contains('show')) { if (e.key === 'Escape') { $('#codex').classList.remove('show'); $('#narizModal').classList.remove('show'); } return; }
   if (e.code === 'Space' && box.querySelector('.segura-w')) return;   // o espaço segura
+  if (porTab && e.key !== 'ArrowRight' && ['Enter', ' '].includes(e.key) && document.activeElement && document.activeElement.matches('button, a')) return;   // escolhido com Tab: a tecla aciona o botão
   if (['ArrowRight', 'Enter', ' '].includes(e.key)) { e.preventDefault(); const pb = $('.portao-btn'), bb = document.querySelector('.opt-barriga.on:not(.sai)'); if (pb) pb.click(); else if (bb && btnNext.disabled && !e.repeat && e.key !== 'ArrowRight') bb.click(); else if (!btnNext.disabled) irProxima(); }
   else if (e.key === 'ArrowLeft') irAnterior();
   else if (/^[1-5]$/.test(e.key)) { const bs = [...box.querySelectorAll('.opt:not(:disabled)'), ...document.querySelectorAll('.opt-barriga')]; const b = bs[+e.key - 1]; b && b.click(); }
   else if (e.key === 'n' || e.key === 'N') { if (st.nariz.length) abrirNariz(); }
 });
+let porTab = false;
+addEventListener('keydown', (e) => { if (e.key === 'Tab') porTab = true; }, true);
+addEventListener('pointerdown', () => { porTab = false; }, true);
 let sx = null, sy = null;
-panel.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-panel.addEventListener('touchend', (e) => {
+// deslizar vale na tela inteira (a imagem também), menos com jogo, codex ou resumo aberto e onde o dedo segura
+const deslizaAqui = (e) => e.touches.length === 1 && $('#cover').classList.contains('hide') && !document.body.classList.contains('mg-on') && !document.querySelector('#codex.show, #narizModal.show, #resumo.show, #intertitulo.show') && !(e.target.closest && e.target.closest('.segura-w, .opt-barriga'));
+addEventListener('touchstart', (e) => { sx = null; if (!deslizaAqui(e)) return; sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchcancel', () => { sx = null; });
+addEventListener('touchend', (e) => {
   if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
-  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0 && !btnNext.disabled) irProxima(); else if (dx > 0) irAnterior(); }
+  if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) { if (dx < 0) { const pb = $('.portao-btn'); if (pb) pb.click(); else if (!btnNext.disabled) irProxima(); } else irAnterior(); }
 });
 
 // ---------------------------------------------------------------- resumo final (estilo Telltale)
@@ -943,7 +950,9 @@ function aplicaIdioma() {
   document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
   document.querySelectorAll('.lang').forEach((b) => { b.textContent = LANG === 'pt' ? 'EN' : 'PT'; b.setAttribute('aria-label', LANG === 'pt' ? 'Read in English' : 'Ler em português'); });
   $('#cvEye').textContent = U('coverEye'); $('#cvSub').textContent = LANG === 'en' ? L.subtituloEn : L.subtitulo; $('#cvLede').textContent = U('coverLede');
-  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = matchMedia('(pointer: coarse)').matches ? U('coverHint').replace(', com a seta →', '').replace(', the → key,', '') : U('coverHint');
+  $('#cvGo').textContent = salvo && salvo.i > 0 ? U('coverRestart') : U('coverGo'); $('#cvCont').textContent = U('coverCont'); $('#cvHint').textContent = U(matchMedia('(pointer: coarse)').matches ? 'coverHintT' : 'coverHint');
+  $('#som').setAttribute('aria-label', U('rotSom')); $('#menuReset').setAttribute('aria-label', U('rotReset')); $('#menuReset').title = U('rotReset'); $('#narizBtn').setAttribute('aria-label', U('rotNariz'));
+  document.querySelectorAll('#cxClose, #nzClose').forEach((b) => b.setAttribute('aria-label', U('rotFechar')));
   $('.tl .cap').textContent = U('capN'); $('#rhead').textContent = `${L.titulo} · ${LANG === 'en' ? L.subtituloEn : L.subtitulo}`;
   $('#narizBtn').title = U('narizT') + ' (N)';
   $('#rsEye').textContent = U('fimCap'); $('#rsH').textContent = U('ficou'); $('#rsSuas').textContent = U('suas'); $('#rsReler').textContent = U('reler');

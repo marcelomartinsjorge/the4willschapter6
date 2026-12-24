@@ -209,3 +209,14 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - **Fúria alta (80):** clarão quente na primeira vez.
 - **Conserto:** com o Kronk encostado na borda, quem entrava ficava preso fora da tela, sem atacar (o Simon também). Agora entra pelo lado livre.
 - **Tutorial fora do personagem:** a tela antes da luta explica vida, fôlego, borda vermelha e fúria. Na luta, dois avisos (`legendas.ferido`, `legendas.furia`) saem no alto, em `.bt-tut`, com letra diferente da fala do Kronk. Explicação de tela nunca é legenda do Kronk.
+
+## Versão 6.15 (24/12/2026; a 6.14 não foi publicada): capa, idioma, navegação e a voz do Kronk na luta
+- **Capa no padrão dos outros capítulos** (instrução, idioma no canto direito). Em pé, o rosto fica no meio (`f` = 0,325; `r` = 1,791). Deitado e no PC, a imagem anda 27vw para a direita: antes o título ficava em cima do Kronk.
+- **Inglês** é o idioma principal também na descrição de compartilhamento e nos rótulos dos botões, que trocam junto com o PT/EN.
+- **Deslizar** vale na tela inteira (antes, só no painel) e aciona o Continuar. Nunca com jogo aberto nem onde o dedo segura.
+- **Tab:** com um botão escolhido, Enter e Espaço acionam o botão. `overscroll-behavior: none`: deslizar não sai do livro.
+- **Voz na luta:** lista em `vozes` (`capitulo6.js`), arquivos em `assets/audio/batalha/voz-<id>.mp3`. Sem o arquivo, a fala não toca nem aparece. No máximo uma a cada 5 s, sem repetir até todas tocarem, e nenhuma na morte do Simon.
+- **Textos:** aplicadas todas as propostas de `CAP6_FINS_DE_CONVERSA_E_VICIOS_v6_14_PROPOSTAS.md` (F1–F11, C1–C4, V1–V8). O conselho agora termina ("— Hoje, não."), e a fala do Dorgh depois da morte da Hessa responde a essa.
+- **É "a Pira"**, no feminino, em todo o capítulo. Na idade dos 13, "o pedaço dos que num voltar" é a comida que sobrou deles.
+- **16 falas de luta gravadas**, com volume igualado (cerca de -15,5 LUFS) e sem silêncio nas pontas.
+- **Conserto na luta:** com o Kronk encostado na borda, um soldado ainda podia ficar fora da tela, atacando de lá ou parado (brecha do conserto da 6.13). Agora quem entra empurra o Kronk para dentro.

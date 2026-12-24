@@ -104,6 +104,29 @@ window.BATALHA6 = function (root, c) {
     // o tutorial não é o Kronk falando: outro lugar e outra letra
     const tutEl = root.querySelector('.bt-tut'); const tutorial = (t, ms = 5000) => { tutEl.textContent = c.sub(tr(t)); tutEl.classList.add('on'); clearTimeout(tutorial.t); tutorial.t = setTimeout(() => tutEl.classList.remove('on'), ms); };
 
+    // ---------- a voz do Kronk na luta (v6.14). Os arquivos ficam em assets/audio/batalha/voz-<id>.mp3.
+    // Fala sem arquivo não toca nem aparece; enquanto não houver nenhuma, valem os sons de antes (SOM.mata).
+    const VOZES = cfg.vozes || []; const vozTem = {}; const agora = () => performance.now() / 1000; let vozFim = -9, vozUlt = {}, vozN = 0;
+    if (A.ctx) VOZES.forEach((v) => A.buf('assets/audio/batalha/voz-' + v.id + '.mp3').then((b) => { if (b) vozTem[v.id] = b.duration; }).catch(() => {}));
+    const temVoz = (quando) => VOZES.some((v) => v.quando === quando && vozTem[v.id]);
+    // folga: segundos de silêncio pedidos desde a última fala; ela nunca corta outra, e a mesma só volta depois de todas
+    function fala(quando, folga, x) {
+      if (fim || agora() < vozFim + folga) return false;
+      const l = VOZES.filter((v) => v.quando === quando && vozTem[v.id] && (!v.se || v.se(st, x || {})));
+      if (!l.length) return false;
+      const min = Math.min(...l.map((v) => vozUlt[v.id] || 0)), v = um(l.filter((o) => (vozUlt[o.id] || 0) === min));
+      vozUlt[v.id] = ++vozN; vozFim = agora() + vozTem[v.id];
+      A.once('assets/audio/batalha/voz-' + v.id + '.mp3', v.v || .95);
+      if (!leg.classList.contains('on') || leg.dataset.voz === leg.textContent) { legenda(v.t, Math.max(1600, vozTem[v.id] * 1000 + 500)); leg.dataset.voz = leg.textContent; }
+      return true;
+    }
+    // no fim da onda: espera a fala que estiver tocando, e devolve quanto o jogo deve esperar (ms)
+    function falaFim(quando) {
+      if (!temVoz(quando)) return 0;
+      const ms = Math.max(700, (vozFim - agora()) * 1000 + 250); setTimeout(() => fala(quando, 0), ms);
+      return ms + Math.max(...VOZES.filter((v) => v.quando === quando && vozTem[v.id]).map((v) => vozTem[v.id])) * 1000 + 500;
+    }
+
     // ---------- o que o capítulo trouxe
     const fome0 = st.fome || 0, faminto = fome0 >= 60;
     const hpMax = faminto ? 10 : 12, furia0 = faminto ? 40 : 15;
@@ -399,7 +422,8 @@ window.BATALHA6 = function (root, c) {
       }
     }
     function morre(e, dir) {
-      e.morto = true; e.est = 'morre'; mortos++; furia = clamp(furia + 12, 0, 100); SOM.mata();
+      e.morto = true; e.est = 'morre'; mortos++; furia = clamp(furia + 12, 0, 100);
+      if (e.tipo !== 'simon') { if (!temVoz('mata')) SOM.mata(); else { const resta = inimigos.some((o) => !o.morto) || fila.length; const prox = TELAS[tela][ondaI + 1]; if (resta || (prox && !prox.lista.includes('simon'))) fala('mata', 5, { tipo: e.tipo, mortos, fome: fome0 }); } }
       if (e.tipo === 'simon') { e.est = 'cai'; poe(e, 'cai'); fase = 'fim'; hitstop = .45; shake = .5; shakeM = 22; flashB = 1; legenda('—', 10); return; }
       poe(e, e.tipo === 'escudeiro' ? 'apanha' : 'morre');
       e.dir = anim(e).cai === 'frente' ? dir : -dir;   // quem cai de frente cai para longe do Kronk
@@ -523,7 +547,7 @@ window.BATALHA6 = function (root, c) {
       }
       if (K.est === 'apanha') { if (avanca(K, dt)) { K.est = 'guarda'; poe(K, 'guarda'); } return; }
       if (K.est === 'cai') {
-        if (!K.reverso) { if (avanca(K, dt)) { K.cai += dt; if (K.cai > .6 && !K.legLev) { K.legLev = true; legenda(bt.levantar, 2200); } if (K.cai > 1.6) { K.reverso = true; K.est = 'levanta'; } } }
+        if (!K.reverso) { if (avanca(K, dt)) { K.cai += dt; if (K.cai > .6 && !K.legLev) { K.legLev = true; legenda(bt.levantar, 2200); } if (K.cai > 1.6) { K.reverso = true; K.est = 'levanta'; fala('levanta', 0); } } }
         return;
       }
       if (K.est === 'levanta') {
@@ -532,11 +556,12 @@ window.BATALHA6 = function (root, c) {
       }
       // andar (o corpo dos outros é parede)
       const mv = (inp.dir ? 1 : 0) - (inp.esq ? 1 : 0);
-      const limD = fase === 'luta' && inimigos.some((e) => !e.morto) ? W - 70 : W + 40;
+      const naPorta = (d) => fase === 'luta' && inimigos.some((e) => !e.morto && melee(e) && !(e.fila > 0) && e.est !== 'dorme' && (d > 0 ? e.x > W - 90 && e.x > K.x : e.x < 90 && e.x < K.x));
+      const limD = fase === 'luta' && inimigos.some((e) => !e.morto) ? W - (naPorta(1) ? 290 : 70) : W + 40;
       if (mv) {
         if (K.mvDir !== mv) { K.mvDir = mv; K.va = Math.min(K.va || 0, .35); }
         K.va = Math.min(1, (K.va || 0) + dt / .12); const vk = VK * (.35 + .65 * K.va);
-        K.dir = mv; const x0 = K.x; let nx = clamp(K.x + mv * vk * dt, 60, limD);
+        K.dir = mv; const x0 = K.x; let nx = clamp(K.x + mv * vk * dt, naPorta(-1) ? 290 : 60, limD);
         inimigos.forEach((e) => { if (e.morto || e.tipo === 'arqueiro') return; const s = Math.sign(e.x - K.x); if (s === mv && Math.abs(e.x - nx) < 120) nx = e.x - s * 120; });
         K.x = mv > 0 ? Math.max(K.x, Math.min(nx, K.x + vk * dt)) : Math.min(K.x, Math.max(nx, K.x - vk * dt));
         // preso num corpo ou na borda: não fica andando no lugar
@@ -613,8 +638,7 @@ window.BATALHA6 = function (root, c) {
       // o lugar dele na fila
       let alvoX = K.x - lado * (PARA[e.tipo] + (e.fila || 0) * 200);
       if (!(e.fila > 0)) alvoX = clamp(alvoX, 90, W - 90);   // quem luta fica dentro da tela
-      const preso = !(e.fila > 0) && (e.x > W - 90 || e.x < 90) && dist <= REACH[e.tipo] - 4;
-      if (!preso && anda(e, alvoX, dt, e.tipo === 'escudeiro' ? 105 : 160)) return;
+      if (anda(e, alvoX, dt, e.tipo === 'escudeiro' ? 105 : 160)) return;
       if (e.est !== 'guarda') { e.est = 'guarda'; poe(e, 'guarda'); }
       if (e.prox == null) proxAcao(e);
       avanca(e, dt);
@@ -655,8 +679,7 @@ window.BATALHA6 = function (root, c) {
       }
       if (e.est === 'aberto') { e.timer -= dt; avanca(e, dt); if (e.timer <= 0) { e.est = 'guarda'; poe(e, 'guarda'); e.timer = (1 + Math.random() * .7) / vel * calma; } return; }
       const sx = clamp(K.x - lado * PARA.simon, 90, W - 90);
-      const preso = (e.x > W - 90 || e.x < 90) && dist <= REACH.simon - 4;   // sem espaço pra voltar: luta de onde está
-      if (!preso && Math.abs(sx - e.x) > 22) { if (e.a !== 'andar') poe(e, 'andar'); e.est = 'anda'; e.dir = Math.sign(sx - e.x) || lado; e.x += Math.sign(sx - e.x) * 180 * vel * dt; avanca(e, dt); return; }
+      if (Math.abs(sx - e.x) > 22) { if (e.a !== 'andar') poe(e, 'andar'); e.est = 'anda'; e.dir = Math.sign(sx - e.x) || lado; e.x += Math.sign(sx - e.x) * 180 * vel * dt; avanca(e, dt); return; }
       if (e.est !== 'guarda') { e.est = 'guarda'; poe(e, 'guarda'); }
       e.timer -= dt; avanca(e, dt);
       if (e.timer <= 0 && K.est !== 'cai' && K.est !== 'levanta' && dist <= REACH.simon - 4) { e.est = 'ataca'; e.contra = false; poe(e, um(['alto', 'estocada', 'baixo'])); SOM.grito(); }
@@ -674,8 +697,8 @@ window.BATALHA6 = function (root, c) {
       const vivos = inimigos.filter((e) => !e.morto).length;
       if (!vivos && !fila.length && !o._fim) {
         o._fim = true;
-        if (ondaI + 1 < TELAS[tela].length) { const t = tela; setTimeout(() => { if (!fim && tela === t && fase === 'luta') { ondaI++; comecaOnda(); } }, 1000); return; }
-        if (tela + 1 < TELAS.length) { fase = 'livre'; seta = true; legenda(tela === 0 ? cfg.legendas.sai1 : cfg.legendas.sai2, 2800); }
+        if (ondaI + 1 < TELAS[tela].length) { const t = tela, pausa = TELAS[tela][ondaI + 1].lista.includes('simon') ? falaFim('antes-simon') : 0; setTimeout(() => { if (!fim && tela === t && fase === 'luta') { ondaI++; comecaOnda(); } }, Math.max(1000, pausa)); return; }
+        if (tela + 1 < TELAS.length) { fase = 'livre'; seta = true; const t = tela, sai = () => { if (!fim && tela === t) legenda(t === 0 ? cfg.legendas.sai1 : cfg.legendas.sai2, 2800); }, pausa = falaFim('tela' + (t + 1)); if (pausa) setTimeout(sai, pausa); else sai(); }
       }
     }
     function atualizaTela(dt) {
@@ -826,6 +849,9 @@ window.BATALHA6 = function (root, c) {
       dorTela = Math.max(0, dorTela - dt * 2.2);
       // dois inimigos nunca ocupam o mesmo lugar: o de trás recua um pouco
       // ninguém atravessa ninguém: o de trás fica atrás; ninguém entra no corpo do Kronk
+      // quem está entrando abre lugar: o Kronk encostado na borda é empurrado para dentro, e ninguém luta de fora da tela
+      if (fase === 'luta' && K.est !== 'cai' && K.est !== 'levanta') inimigos.forEach((e) => { if (e.morto || !melee(e) || e.fila > 0 || e.est === 'dorme') return;
+        if (e.x > W - 90 && K.x > W - 290 && e.x > K.x) K.x = Math.max(W - 290, K.x - 420 * dt); else if (e.x < 90 && K.x < 290 && e.x < K.x) K.x = Math.min(290, K.x + 420 * dt); });
       inimigos.forEach((e) => { if (e.morto || !melee(e) || e.est === 'dorme') return; const s0 = Math.sign(e.x - K.x) || 1; if (Math.abs(e.x - K.x) < 118 && e.est !== 'desvio') e.x = K.x + s0 * 118; inimigos.forEach((o) => { if (o === e || o.morto || !melee(o) || o.est === 'dorme') return; if ((Math.sign(o.x - K.x) || 1) !== s0) return; if (Math.abs(o.x - e.x) < 125 && Math.abs(e.x - K.x) > Math.abs(o.x - K.x)) { e.x = o.x + s0 * 125; if (e.est === 'andar') { e.est = 'guarda'; poe(e, 'guarda'); } } }); });
       inimigos = inimigos.filter((e) => !(e.morto && e.some > 5));
       flechas.forEach((f) => { f.x += f.vx * dt; if (Math.abs(f.x - K.x) < 46 && K.est !== 'cai') { if (K.inv > 0) { f.fora = true; if (K.est === 'esquiva') perfeita(); } else { apanhaKronk(f.de, 2); f.fora = true; } } if (f.x < -60 || f.x > W + 60) f.fora = true; });
@@ -839,7 +865,7 @@ window.BATALHA6 = function (root, c) {
       if (semLuta > 2) { furia = Math.max(0, furia - 3 * dt); regen += dt; if (regen >= 5 && K.hp < hpMax && K.hp > 0) { regen = 0; K.hp++; } } else regen = 0;
       furiaMax = Math.max(furiaMax, furia);
       avisoVida = Math.max(0, avisoVida - dt); brasa = Math.max(0, brasa - dt * .9);
-      if (furia >= 80 && !sentiuFuria && fase === 'luta') { sentiuFuria = true; brasa = 1; if (cfg.legendas.furia) tutorial(cfg.legendas.furia); }
+      if (furia >= 80 && !sentiuFuria && fase === 'luta') { sentiuFuria = true; brasa = 1; if (cfg.legendas.furia) tutorial(cfg.legendas.furia); falaFim('furia'); }
       // o som segue a vida e a fúria
       if (ctxA && lp) { const v = clamp(K.hp / hpMax, 0, 1); lp.frequency.setTargetAtTime(500 + 17500 * v * v, ctxA.currentTime, .3); if (tambG) tambG.gain.setTargetAtTime(furia >= 50 ? .25 + (furia - 50) / 50 * .35 : 0, ctxA.currentTime, .4); }
       respT -= dt; if (K.hp / hpMax < .5 && respT <= 0 && K.est !== 'cai') { respT = 2.6; SOM.respira(1 - K.hp / hpMax); }
