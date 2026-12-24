@@ -220,3 +220,13 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - **É "a Pira"**, no feminino, em todo o capítulo. Na idade dos 13, "o pedaço dos que num voltar" é a comida que sobrou deles.
 - **16 falas de luta gravadas**, com volume igualado (cerca de -15,5 LUFS) e sem silêncio nas pontas.
 - **Conserto na luta:** com o Kronk encostado na borda, um soldado ainda podia ficar fora da tela, atacando de lá ou parado (brecha do conserto da 6.13). Agora quem entra empurra o Kronk para dentro.
+
+## Versão 6.16 (24/12/2026): cena viva "O frio bater em Kronk primeiro"
+- **Peça separada:** `cena-viva6.js`, mais um bloco no fim de `content/cap06/tema.css`. Para tirar, apague o arquivo e a linha dele no `index.html`: as duas páginas voltam a ser como antes.
+- **A cena (antes da `k8o`, uma vez só, só para quem vai em frente):** o vento passa entre os dois e bate na Hessa. O jogador arrasta o Kronk para perto (ou usa a seta ←). Quanto mais perto, mais areia bate nele, mais o fogo sobe. Perto o bastante, ele se curva sobre ela e vem a rajada. Depois abre a página, com a D19.
+- **Sem acerto nem erro:** quem não mexe vê o Kronk ir sozinho depois de 13 s. Toque curto dá um passo pequeno. "Próxima", →, Enter, espaço e Esc saem a qualquer hora. Nada é registrado além de "já viu" (`cv:k8o`, `cv:k8x`).
+- **O eco (`k8x`, no Continuar antes da D31):** o vento agora vem da esquerda, bate no Kronk e não chega na cria. Sem gesto.
+- **Se as imagens não carregarem em 3,5 s,** a página abre direto, com o vídeo de antes.
+- **Imagens:** `k8-hessa-abrigo.jpg` é a gerada; `assets/images/cena/` foi feita por código a partir de `k8-hessa.jpg` (fundo sem Kronk, Kronk recortado, lenha). Quem viu a cena lê a `k8o` sobre a imagem dele curvado.
+- **Sons:** `rajada-corpo.mp3` e `fogo-vento.mp3` vieram muito baixos; volume corrigido.
+- **Limpeza:** saiu o triângulo branco perto da perna do Kronk em `k8-hessa.jpg`, na versão leve e no vídeo.

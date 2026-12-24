@@ -576,3 +576,15 @@ html, body { overscroll-behavior: none; }
 @media (orientation: portrait) {
   #cover::after { left: 0; width: 100vw; height: 100vh; background-size: auto 100vh; background-position: min(0px, calc(50vw - 58.2vh)) 0; }
 }
+
+/* ---- v6.16 · cena viva (cena-viva6.js) ---- */
+#cenaViva { position: fixed; inset: 0; z-index: 90; background: #070b11; overflow: hidden; opacity: 0; transition: opacity 1.2s ease; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: grab; }
+#cenaViva.eco, #cenaViva.chegou { cursor: default; }
+#cenaViva.on { opacity: 1; }
+#cenaViva.sai { opacity: 0; transition-duration: var(--sai, 1.2s); pointer-events: none; }
+#cenaViva canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cenaViva .cv-dica { position: absolute; left: 0; right: 0; bottom: 20%; z-index: 2; margin: 0 auto; padding: 0 24px; max-width: 30ch; text-align: center; font-size: 19px; line-height: 1.4; color: #f4e6cb; text-shadow: 0 1px 3px #000, 0 0 18px #000, 0 0 30px #000; opacity: 0; transition: opacity .5s; pointer-events: none; }
+#cenaViva .cv-dica.on { opacity: 1; }
+#cenaViva .cv-prox { position: absolute; z-index: 2; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); min-height: 48px; padding: 0 16px; background: rgba(10,8,7,.45); border: 1px solid rgba(255,226,180,.28); border-radius: 4px; color: rgba(250,236,210,.8); font: inherit; font-size: 15px; cursor: pointer; }
+#cenaViva .cv-prox:focus-visible { outline: 2px solid #ffd98c; }
+@media (orientation: landscape) { #cenaViva .cv-dica { right: auto; left: 3vw; bottom: auto; top: 14%; max-width: 24ch; margin: 0; padding: 0; text-align: left; } }

@@ -106,7 +106,7 @@ const ultimasFogueiras = (st) => {
 
 window.LIVRO_UI = {
   pt: {
-    parte: 'Idade', cheirar: 'Cheirar', prox: 'Próxima', fim: 'Encerrar o capítulo', voltar: '← Voltar', continuar: 'Continuar', oque: 'O que Kronk faz?', escolheu: 'Você escolheu:', silencio: 'não dizer nada', silencioR: 'Silêncio', momento: 'Momento de jogo',
+    parte: 'Idade', cheirar: 'Cheirar', prox: 'Próxima', fim: 'Encerrar o capítulo', voltar: '← Voltar', continuar: 'Continuar', cenaFrioToque: 'Arraste o Kronk para perto da Hessa.', cenaFrioPC: 'Arraste o Kronk para perto da Hessa, ou use a seta ←.', oque: 'O que Kronk faz?', escolheu: 'Você escolheu:', silencio: 'não dizer nada', silencioR: 'Silêncio', momento: 'Momento de jogo',
     comer: 'Comer', comerDica: 'Segure para comer.', olhar: 'Olhar', olharDica: 'Segure. Olhe até parar.', acabar: 'Acabar',
     narizT: 'O que o nariz guardar', narizSub: 'O nariz do Kronk', narizNovo: 'O nariz guardar', narizVazio: 'Nada ainda.',
     mg: { faro: 'O cheiro', quieto: 'Quieto', tocha: 'A tocha', olhar: 'Debaixo da pedra', treino: 'O pau da Hessa', carne: 'A carne', seguro: 'As mãos', batalha: 'A Batalha das Goelas' },
@@ -132,7 +132,7 @@ window.LIVRO_UI = {
     bt: { esq: '◀', dir: '▶', atacar: 'ATACAR', esquivar: 'ESQUIVAR', girar: 'Gire o celular para lutar melhor.', levantar: 'Ninguém segurar Kronk. Kronk levantar.', segue: 'Toque para seguir' },
   },
   en: {
-    parte: 'Age', cheirar: 'Smell', prox: 'Next', fim: 'Close the chapter', voltar: '← Back', continuar: 'Continue', oque: 'What does Kronk do?', escolheu: 'You chose:', silencio: 'say nothing', silencioR: 'Silence', momento: 'Moment of play',
+    parte: 'Age', cheirar: 'Smell', prox: 'Next', fim: 'Close the chapter', voltar: '← Back', continuar: 'Continue', cenaFrioToque: 'Drag Kronk close to Hessa.', cenaFrioPC: 'Drag Kronk close to Hessa, or use the ← key.', oque: 'What does Kronk do?', escolheu: 'You chose:', silencio: 'say nothing', silencioR: 'Silence', momento: 'Moment of play',
     comer: 'Eat', comerDica: 'Hold to eat.', olhar: 'Look', olharDica: 'Hold. Look until it stops.', acabar: 'Finish it',
     narizT: 'What the nose keep', narizSub: 'Kronk’s nose', narizNovo: 'The nose keep', narizVazio: 'Nothing yet.',
     mg: { faro: 'The smell', quieto: 'Still', tocha: 'The torch', olhar: 'Under the stone', treino: 'Hessa’s stick', carne: 'The meat', seguro: 'The hands', batalha: 'The Battle of the Gullets' },
@@ -991,7 +991,7 @@ window.LIVRO = {
         { id: 'caminho', gesto: true, txt: T('Cheirar o caminho e voltar.', 'Smell the way in and go back.'), flag: 'caminho', resultado: [T('Kronk cheirar onde o ferro dormir. Onde o ferro andar. Kronk voltar.', 'Kronk smell where iron sleep. Where iron walk. Kronk go back.')] },
       ] } },
 
-    { id: 'k8o', zona: 'frio', fome: 10, fundo: { video: VID('k8-hessa'), img: IMG('k8-hessa'), dim: .45, clima: 'estrelas' },
+    { id: 'k8o', zona: 'frio', fome: 10, cena: 'frio', fundo: (st) => (st.feitos['cv:k8o'] ? { img: IMG('k8-hessa-abrigo'), dim: .45, clima: 'estrelas' } : { video: VID('k8-hessa'), img: IMG('k8-hessa'), dim: .45, clima: 'estrelas' }),
       texto: [
         V('D19', T('Noite do deserto fria. Kronk odiar frio. Kronk sentar perto de Hessa pro frio bater em Kronk primeiro.', 'Desert night cold. Kronk hate cold. Kronk sit near Hessa so cold hit Kronk first.')),
         se((st) => temCarne21(st) && (!st.escolhas.melhor21 || st.escolhas.melhor21 === 'hessa'), T('Kronk dar pra Hessa o melhor pedaço.', 'Kronk give Hessa best piece.')),
@@ -1288,7 +1288,7 @@ window.LIVRO = {
         { id: 'lua', se: (st) => adeus(st) === 'lua', fala: true, voz: 'C-lua', txt: T('DIA COMIDO SER LUA.', 'DAY EATEN BE MOON.'), flag: 'lua21', resultado: [T('Silêncio na roda. {VELHO} levantar e ir pro escuro.', 'Silence in the ring. {VELHO} get up and go into the dark.')] },
       ] } },
 
-    { id: 'k8x', zona: 'deserto', fundo: { img: IMG('k8-ultima-noite'), dim: .4, kb: 'out', lado: 'dir', clima: 'estrelas' },
+    { id: 'k8x', zona: 'deserto', cenaPortao: { voz: 'D31', cena: 'eco' }, fundo: { img: IMG('k8-ultima-noite'), dim: .4, kb: 'out', lado: 'dir', clima: 'estrelas' },
       sons: [{ fn: (A) => A.ronco(1), p: -3 }],
       texto: (st) => [
         ...ultimasFogueiras(st),

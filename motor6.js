@@ -35,7 +35,7 @@
 })();
 // v6.12 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
 const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
-const LEVES = new Set(["acampamento", "capa", "codex-boca-seca", "codex-eclipse", "codex-goelas", "codex-grakh", "codex-queimados", "codex-redom-brasao", "comer-02", "comer-04", "comer-07", "comer-11", "comer-13", "comer-16", "comer-18-gup", "comer-18", "comer-gup", "comer-tigela-noite", "comer-tigela-olhos", "comer-tigela", "idade-02", "idade-07", "idade-11", "k1-festa", "k1-ghru-dorme", "k1-shaa-dorme", "k2-couro", "k3-hessa-ergue", "k3-hessa-guarda", "k3-kronk-bate-guarda", "k3-lagarto", "k3-laje-debaixo", "k3-laje", "k3-ritual", "k4-carne", "k4-magro", "k4-velho-um-braco", "k4-velho", "k5-assobio", "k5-maos-um-braco", "k5-maos", "k5-morro", "k5-volta", "k6-dorgh", "k6-goelas-tomadas", "k6-parede", "k7-crias", "k7-gup", "k7-roda", "k7-velho-cospe", "k7-velho", "k8-acordar", "k8-agua-boa", "k8-agua-ruim", "k8-caca", "k8-conselho", "k8-dorgh-conta", "k8-dorgh", "k8-dunas", "k8-figado", "k8-fogueiras", "k8-gup-dente", "k8-gup", "k8-hessa-sombra", "k8-hessa", "k8-ikk-argila", "k8-ikk", "k8-leito", "k8-maca-hessa", "k8-mao-hessa", "k8-noite", "k8-pao", "k8-patrulha", "k8-pintura", "k8-pira", "k8-poco", "k8-posto", "k8-rangido", "k8-recuo", "k8-ritual", "k8-ultima-noite", "k8r-carne-comer", "k8r-carne-fogo", "k8r-carne-rasgar", "k8v-corte-graxa", "k8v-corte", "simon"]);
+const LEVES = new Set(["acampamento", "capa", "codex-boca-seca", "codex-eclipse", "codex-goelas", "codex-grakh", "codex-queimados", "codex-redom-brasao", "comer-02", "comer-04", "comer-07", "comer-11", "comer-13", "comer-16", "comer-18-gup", "comer-18", "comer-gup", "comer-tigela-noite", "comer-tigela-olhos", "comer-tigela", "idade-02", "idade-07", "idade-11", "k1-festa", "k1-ghru-dorme", "k1-shaa-dorme", "k2-couro", "k3-hessa-ergue", "k3-hessa-guarda", "k3-kronk-bate-guarda", "k3-lagarto", "k3-laje-debaixo", "k3-laje", "k3-ritual", "k4-carne", "k4-magro", "k4-velho-um-braco", "k4-velho", "k5-assobio", "k5-maos-um-braco", "k5-maos", "k5-morro", "k5-volta", "k6-dorgh", "k6-goelas-tomadas", "k6-parede", "k7-crias", "k7-gup", "k7-roda", "k7-velho-cospe", "k7-velho", "k8-acordar", "k8-agua-boa", "k8-agua-ruim", "k8-caca", "k8-conselho", "k8-dorgh-conta", "k8-dorgh", "k8-dunas", "k8-figado", "k8-fogueiras", "k8-gup-dente", "k8-gup", "k8-hessa-abrigo", "k8-hessa-sombra", "k8-hessa", "k8-ikk-argila", "k8-ikk", "k8-leito", "k8-maca-hessa", "k8-mao-hessa", "k8-noite", "k8-pao", "k8-patrulha", "k8-pintura", "k8-pira", "k8-poco", "k8-posto", "k8-rangido", "k8-recuo", "k8-ritual", "k8-ultima-noite", "k8r-carne-comer", "k8r-carne-fogo", "k8r-carne-rasgar", "k8v-corte-graxa", "k8v-corte", "simon"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)\.jpg$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1] + '.webp' : u; };
 window.AQV_LEVE = leve;
 const L = window.LIVRO, CFG = window.CHAPTER_CONFIG || {}, CODEX = CFG.codex || {}, ZONES = Object.assign({}, CFG.zones || {}, L.zonas || {});
@@ -155,7 +155,7 @@ const A = {
 const bgWrap = $('#bg');
 let bgKey = '';
 // foco próprio para o celular em pé: onde está o assunto de cada imagem (0 a 1)
-const RETRATO = {"k4-velho": 0.55, "k4-velho-um-braco": 0.55, "capa": 0.3, "idade-02": 0.25, "comer-02": 0.25, "k3-laje": 0.27, "k3-lagarto": 0.32, "k3-ritual": 0.46, "k4-magro": 0.35, "k4-carne": 0.8, "comer-11": 0.25, "k5-morro": 0.35, "k5-assobio": 0.35, "k5-volta": 0.16, "k6-dorgh": 0.68, "k7-gup": 0.4, "k7-velho": 0.58, "k7-velho-cospe": 0.68, "comer-18-gup": 0.38, "k8-acordar": 0.32, "k8-gup": 0.25, "k8-poco": 0.45, "k8-hessa-sombra": 0.68, "k8-dunas": 0.72, "k8-caca": 0.7, "k8-figado": 0.33, "k8-ikk": 0.36, "k8-dorgh": 0.36, "k8-ritual": 0.44, "k8-conselho": 0.58, "k8-noite": 0.4, "k8-agua-boa": 0.34, "k8-posto": 0.62, "k8-pao": 0.68, "k8-pira": 0.28, "k8-ikk-argila": 0.33, "k8-dorgh-conta": 0.35, "k8-maca-hessa": 0.3, "k8-pintura": 0.57, "k8-rangido": 0.24, "k8-recuo": 0.58, "k8v-corte": 0.42, "k8-ultima-noite": 0.42, "k8-mao-hessa": 0.45, "k1-shaa-dorme": 0.32, "k1-ghru-dorme": 0.65, "k8r-carne-comer": 0.8};
+const RETRATO = {"k4-velho": 0.55, "k4-velho-um-braco": 0.55, "capa": 0.3, "idade-02": 0.25, "comer-02": 0.25, "k3-laje": 0.27, "k3-lagarto": 0.32, "k3-ritual": 0.46, "k4-magro": 0.35, "k4-carne": 0.8, "comer-11": 0.25, "k5-morro": 0.35, "k5-assobio": 0.35, "k5-volta": 0.16, "k6-dorgh": 0.68, "k7-gup": 0.4, "k7-velho": 0.58, "k7-velho-cospe": 0.68, "comer-18-gup": 0.38, "k8-acordar": 0.32, "k8-gup": 0.25, "k8-poco": 0.45, "k8-hessa-sombra": 0.68, "k8-hessa-abrigo": 0.6, "k8-dunas": 0.72, "k8-caca": 0.7, "k8-figado": 0.33, "k8-ikk": 0.36, "k8-dorgh": 0.36, "k8-ritual": 0.44, "k8-conselho": 0.58, "k8-noite": 0.4, "k8-agua-boa": 0.34, "k8-posto": 0.62, "k8-pao": 0.68, "k8-pira": 0.28, "k8-ikk-argila": 0.33, "k8-dorgh-conta": 0.35, "k8-maca-hessa": 0.3, "k8-pintura": 0.57, "k8-rangido": 0.24, "k8-recuo": 0.58, "k8v-corte": 0.42, "k8-ultima-noite": 0.42, "k8-mao-hessa": 0.45, "k1-shaa-dorme": 0.32, "k1-ghru-dorme": 0.65, "k8r-carne-comer": 0.8};
 const focoDe = (f) => { const base = f.foco || '50% 40%'; if (innerHeight <= innerWidth) return base; const n = ((f.img || '') + '').split('/').pop().replace('.jpg', ''), c = RETRATO[n]; if (c == null) return base; const fr = Math.min(.95, (innerWidth / (innerHeight * .62)) / 1.785); return Math.round(100 * Math.max(0, Math.min(1, (c - fr / 2) / (1 - fr)))) + '% ' + (base.split(' ')[1] || '40%'); };
 const resolveFundo = (p) => (st.fundoPag && st.fundoPag[p.id]) || (typeof p.fundo === 'function' ? p.fundo(st) : p.fundo);
 function setFundo(f) {
@@ -531,7 +531,11 @@ function agendaPortoes(itens, els, aoAcabar) {
     const b = document.createElement('button'); b.className = 'cta portao-btn'; b.type = 'button'; b.textContent = U('continuar');
     w.appendChild(b); els[g].before(w);
     b.onclick = () => {
-      if (!w.isConnected) return; w.remove();
+      if (!w.isConnected) return;
+      // v6.16 · cena viva antes deste parágrafo (uma vez só)
+      const pag = P[st.i], cp = pag && pag.cenaPortao, cv = window.CENA_VIVA6;
+      if (cp && cv && !st.feitos['cv:' + pag.id] && meio.some((it) => idx(it) === g && it.voz === cp.voz)) { b.disabled = true; A.stopNarr(); st.feitos['cv:' + pag.id] = 1; cv[cp.cena]({ A, U }).then(() => { salvar(); if (P[st.i] === pag && w.isConnected) { b.disabled = false; b.onclick(); } }); return; }
+      w.remove();
       for (let i = g; i < ate; i++) { els[i].classList.remove('em-espera'); els[i].classList.add('novo'); els[i].style.animationDelay = ((i - g) * .35) + 's'; }
       meio.filter((it) => idx(it) === g).forEach(tocaItem);
       // o cheiro aparece junto com o parágrafo (mesmo se o leitor virar a página logo)
@@ -596,6 +600,7 @@ function render(dir = 1) {
   btnPrev.disabled = idxVis(st.i, -1) < 0; btnPrev.textContent = U('voltar');
   btnNext.textContent = p.fim ? U('fim') : U('prox');
   st.feitos[p.id] = st.feitos[p.id] || 1; salvar();
+  { const q = P[idxVis(st.i, 1)], cv = window.CENA_VIVA6; if (cv && q && q.cena && !st.feitos['cv:' + q.id]) cv.prepara(q.cena); if (cv && p.cenaPortao && !st.feitos['cv:' + p.id]) cv.prepara(p.cenaPortao.cena); }
   panel.scrollTop = 0;
 }
 function setNext(on) { btnNext.disabled = !on; btnNext.classList.toggle('pulse', on); }
@@ -828,6 +833,9 @@ function irProxima2() {
   if (p && p.aoSair && !st.feitos['out:' + p.id]) { st.feitos['out:' + p.id] = 1; p.aoSair(st, { mudaFome }); }
   if (p && p.fim) return resumo();
   const j = idxVis(st.i, 1); if (j >= P.length) return resumo();
+  // v6.16 · cena viva antes da página (uma vez só, e só para quem vai em frente)
+  const q = P[j], cv = window.CENA_VIVA6;
+  if (q.cena && cv && !st.feitos['cv:' + q.id]) { setNext(false); A.stopNarr(); cv[q.cena]({ A, U }).then((viu) => { if (viu) st.feitos['cv:' + q.id] = 1; st.i = j; render(1); }); return; }
   st.i = j; A.ctx && A.virar(); render(1);
 }
 function irAnterior() { const j = idxVis(st.i, -1); if (j < 0) return; limpaBarriga(); st.i = j; A.ctx && A.virar(); render(-1); }
