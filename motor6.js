@@ -600,6 +600,7 @@ function render(dir = 1) {
   btnPrev.disabled = idxVis(st.i, -1) < 0; btnPrev.textContent = U('voltar');
   btnNext.textContent = p.fim ? U('fim') : U('prox');
   st.feitos[p.id] = st.feitos[p.id] || 1; salvar();
+  if (window.RENTE6 && window.RENTE6.adianta && [p, P[idxVis(st.i, 1)]].some((x) => x && x.minijogo === 'tocha' && !st.feitos['mg:' + x.id])) window.RENTE6.adianta();   // v6.17 · imagens do Rente na areia
   { const q = P[idxVis(st.i, 1)], cv = window.CENA_VIVA6; if (cv && q && q.cena && !st.feitos['cv:' + q.id]) cv.prepara(q.cena); if (cv && p.cenaPortao && !st.feitos['cv:' + p.id]) cv.prepara(p.cenaPortao.cena); }
   panel.scrollTop = 0;
 }

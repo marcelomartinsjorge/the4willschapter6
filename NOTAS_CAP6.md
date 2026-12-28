@@ -230,3 +230,13 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - **Imagens:** `k8-hessa-abrigo.jpg` é a gerada; `assets/images/cena/` foi feita por código a partir de `k8-hessa.jpg` (fundo sem Kronk, Kronk recortado, lenha). Quem viu a cena lê a `k8o` sobre a imagem dele curvado.
 - **Sons:** `rajada-corpo.mp3` e `fogo-vento.mp3` vieram muito baixos; volume corrigido.
 - **Limpeza:** saiu o triângulo branco perto da perna do Kronk em `k8-hessa.jpg`, na versão leve e no vídeo.
+
+## Versão 6.17 (28/12/2026): "Rente na areia" e a passada de textos
+- **Jogo novo na `k8l`, no lugar da Tocha:** `rente6.js`, mais um bloco no fim de `content/cap06/tema.css`. Primeira pessoa: o jogador puxa a areia para baixo e o corpo do Kronk vem atrás.
+  - Tocha acesa ilumina; a pedra faz sombra; puxar depressa faz barulho e o soldado para, se vira e vem. Quando a roda range, ninguém ouve.
+  - Não há derrota: quem é visto volta para a última pedra grande. Quem fica preso recebe ajuda aos poucos.
+  - Toque, mouse e teclado (setas ou WASD; espaço dá um puxão forte).
+- **O que o jogo devolve:** `st.f.visto` 0, 1 ou 2 (nunca visto; 1 ou 2 vezes; 3 ou mais). Os textos depois do jogo e a batalha leem isso como antes. O nome interno continua `tocha`, para não perder leitura salva.
+- **Reserva:** sem WebGL, ou se uma imagem não carregar, a Tocha antiga (`jogos6.js`) assume. Para tirar o jogo novo, apague a linha do `rente6.js` no `index.html`.
+- **Mídias:** `assets/images/rente/` (8 arquivos) e `assets/audio/sfx/rente-*.mp3` (7 arquivos). O fogo que o Flow pôs no soldado andando foi apagado; a chama das tochas vem do vídeo `chama-tocha`. Os sons vieram muito baixos; volume corrigido. As imagens só carregam na página do jogo e na anterior.
+- **Textos:** as mudanças de texto aprovadas em `CAP6_JOGOS_E_VICIOS_v6_17_PROPOSTAS.md`, em português e inglês. Nenhuma fala dublada mudou.
