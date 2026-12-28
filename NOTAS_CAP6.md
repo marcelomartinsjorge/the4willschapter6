@@ -240,3 +240,8 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - **Reserva:** sem WebGL, ou se uma imagem não carregar, a Tocha antiga (`jogos6.js`) assume. Para tirar o jogo novo, apague a linha do `rente6.js` no `index.html`.
 - **Mídias:** `assets/images/rente/` (8 arquivos) e `assets/audio/sfx/rente-*.mp3` (7 arquivos). O fogo que o Flow pôs no soldado andando foi apagado; a chama das tochas vem do vídeo `chama-tocha`. Os sons vieram muito baixos; volume corrigido. As imagens só carregam na página do jogo e na anterior.
 - **Textos:** as mudanças de texto aprovadas em `CAP6_JOGOS_E_VICIOS_v6_17_PROPOSTAS.md`, em português e inglês. Nenhuma fala dublada mudou.
+
+## Versão 6.18 (28/12/2026): renascer no "Rente na areia"
+- **O defeito:** na 5ª e na 6ª pedra, a ronda que já tinha ficado para trás iluminava o ponto de volta. Parado na 6ª pedra, o jogador era visto de novo em mais de 70% das voltas.
+- **O conserto:** as rondas e as duas últimas pedras grandes mudaram um pouco de lugar; nenhuma luz alcança o ponto de volta. Ao voltar, há 1,5 s em que Kronk não pode ser visto. O dedo ou a tecla que ficou apertada é solta, para ele não sair da pedra sozinho.
+- **Dificuldade:** igual à da 6.17 (robôs).

@@ -9,11 +9,12 @@ function mundo(op = {}) {
     t: 0, k: { x: 0, z: 0, vx: 0, vz: 0 }, pend: { x: 0, z: 0 }, raio: 0, expo: 0, visto: 0, barulho: 0, estado: 'joga', tEst: 0, volta: { x: 0, z: 0 }, parado: 0, ev: [], toque: !!op.toque, fome: !!op.fome, luzK: 0,
     pedras: [
       { x: .25, z: 4.9, r: .82, n: 1 }, { x: -1.9, z: 8.6, r: .6, n: 2 },
-      { x: -.25, z: 11.9, r: .85, n: 2 }, { x: 1.9, z: 15.6, r: .6, n: 1 }, { x: .2, z: 18.1, r: .82, n: 1 },
-      { x: -.1, z: 24, r: .9, n: 1 }, { x: -2.1, z: 28.4, r: .7, n: 2 }],
+      { x: -.25, z: 11.9, r: .85, n: 2 }, { x: 1.9, z: 15.6, r: .6, n: 1 }, { x: .2, z: 18.4, r: .82, n: 1 },
+      { x: -.1, z: 24.6, r: .9, n: 1 }, { x: -2.1, z: 28.4, r: .7, n: 2 }],
+    // nenhuma ronda alcança o ponto de volta de uma pedra grande, nem a que já ficou para trás (renasce.js confere)
     tochas: [
       { z: 7.6, tipo: 'vai', amp: 6.6, v: 1.45, fase: 2.2, R: 2.5 },
-      { z: 14.6, tipo: 'vai', amp: 5.6, v: 1.75, fase: 3.6, R: 2.4 }, { z: 20.9, tipo: 'vai', amp: 5.6, v: 1.95, fase: 9.5, R: 2.4 },
+      { z: 14.3, tipo: 'vai', amp: 5.6, v: 1.75, fase: 3.6, R: 2.4 }, { z: 20.5, tipo: 'vai', amp: 5.6, v: 1.95, fase: 9.5, R: 2.4 },
       { z: 27, tipo: 'fila', i: 0, v: 1.9, R: 2.4 }, { z: 27, tipo: 'fila', i: 1, v: 1.9, R: 2.4 }, { z: 27, tipo: 'fila', i: 2, v: 1.9, R: 2.4 }],
   };
   m.tochas.forEach((c) => { c.x = 0; c.dir = 1; c.p = c.fase || 0; c.ouve = 0; c.ox = 0; c.x = -9; });
@@ -40,7 +41,7 @@ function mundo(op = {}) {
       }
       c.anda = Math.abs(c.x - antes) > dt * .3;
     }
-    if (m.estado === 'visto') { m.tEst += dt; if (m.tEst > .75 && !m._v) { m._v = 1; k.x = m.volta.x; k.z = m.volta.z; k.vx = k.vz = 0; } if (m.tEst > 1.5) { m.estado = 'joga'; m._v = 0; m.onde = m.onde || []; for (const c of m.tochas) if (m.nivel < 3 && c.tipo === 'vai' && c.z > k.z && c.z - k.z < 7) { c.x = clamp(c.x, -1.6, 1.6); c.alvo = m.volta.x; c.ouve = 3.4 * (m.nivel >= 2 ? .6 : 1); } m.expo = 0; m.parado = 0; } m.pend.x = m.pend.z = 0; m.raio = 0; m.luzK = 0; return; }
+    if (m.estado === 'visto') { m.tEst += dt; if (m.tEst > .75 && !m._v) { m._v = 1; k.x = m.volta.x; k.z = m.volta.z; k.vx = k.vz = 0; } if (m.tEst > 1.5) { m.estado = 'joga'; m._v = 0; m.paz = 1.5; m.onde = m.onde || []; for (const c of m.tochas) if (m.nivel < 3 && c.tipo === 'vai' && c.z > k.z && c.z - k.z < 7) { c.x = clamp(c.x, -1.6, 1.6); c.alvo = m.volta.x; c.ouve = 3.4 * (m.nivel >= 2 ? .6 : 1); } m.expo = 0; m.parado = 0; } m.pend.x = m.pend.z = 0; m.raio = 0; m.luzK = 0; return; }
     if (m.estado !== 'joga') return;
     // o corpo pesa: vem atrás da mão e escorrega um pouco depois
     const vm = 5, tx = clamp(m.pend.x / .15, -3, 3), tz = clamp(m.pend.z / .15, -3, vm), g = 1 - Math.exp(-dt * 9); k.vx += (tx - k.vx) * g; k.vz += (tz - k.vz) * g;
@@ -58,9 +59,10 @@ function mundo(op = {}) {
     // quem ouve vem ver
     for (const c of m.tochas) if (c.tipo !== 'fila' && !(c.ouve > 0) && !(c.surdo > 0) && m.raio > 1 && Math.hypot(c.x - k.x, c.z - k.z) < m.raio + .3) { c.ouve = 2.4; c.alvo = clamp(k.x, -1.5, 1.5); m.barulho++; m.ev.push('ouve'); }
     // na fila, o barulho faz o ferro mais perto chamar os outros: é ser visto
-    const grita = !m.range && m.raio > 1 && m.tochas.some((c) => c.tipo === 'fila' && Math.hypot(c.x - k.x, c.z - k.z) < m.raio - .4);
+    const grita = !m.range && !(m.paz > 0) && m.raio > 1 && m.tochas.some((c) => c.tipo === 'fila' && Math.hypot(c.x - k.x, c.z - k.z) < m.raio - .4);
     m.luzK = m.luzEm(k.x, k.z); const lim = (m.toque ? .62 : .5) * (a.l || 1);
-    m.expo = m.luzK > .02 ? m.expo + dt * (.45 + m.luzK * 1.3 + m.vel * .24) : Math.max(0, m.expo - dt * 2.4);
+    if (m.paz > 0) m.paz -= dt;   // um respiro ao voltar
+    m.expo = m.luzK > .02 && !(m.paz > 0) ? m.expo + dt * (.45 + m.luzK * 1.3 + m.vel * .24) : Math.max(0, m.expo - dt * 2.4);
     if (m.expo > lim || grita) { m.visto++; if (m.t - desde > 6.5) m.tent++; desde = m.t; (m.onde = m.onde || []).push(+k.z.toFixed(1)); m.porque = grita ? 'som' : 'luz'; m.estado = 'visto'; m.tEst = 0; m.ev.push('visto'); return; }
     // o ponto de volta: a última pedra grande já alcançada
     for (const s of m.pedras) if (s.r > .75 && k.z > s.z - 1.45 && s.z - 1.6 > m.volta.z) { m.volta = { x: s.x, z: s.z - s.r - .36 }; herda = Math.max(0, (m.nivel || 0) - 2); trecho = m.t; m.tent = 0; }
@@ -164,7 +166,7 @@ function jogo(root, c) {
       acum += dt; while (acum > 1 / 60) { m.passo(1 / 60); acum -= 1 / 60; }
       const k = m.k, vel = m.estado === 'joga' ? m.vel || 0 : 0;
       for (const e of m.ev.splice(0)) {
-        if (e === 'visto') { Z.toca('sentinela-grito', 1); diz(U(m.porque === 'som' ? 'vistoSom' : 'vistoLuz'), 5, true); navigator.vibrate && navigator.vibrate(80); }
+        if (e === 'visto') { if (dedo) { dedo = null; mm[qual].on = 0; } teclas = {}; Z.toca('sentinela-grito', 1); diz(U(m.porque === 'som' ? 'vistoSom' : 'vistoLuz'), 5, true); navigator.vibrate && navigator.vibrate(80); }
         if (e === 'ouve') { Z.toca('sentinela-grito', .28, .82); if (!viu.som) { viu.som = 1; diz(U('barulho'), 6, true); } }
         if (e === 'bate') { rolou = .7; Z.toca('bastao', .35, .6); navigator.vibrate && navigator.vibrate(18); }
         if (e === 'range' && !fim) Z.roda();
