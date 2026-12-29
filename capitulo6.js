@@ -1118,7 +1118,7 @@ window.LIVRO = {
       ],
       escolha: { id: 'dorghGuerra', pergunta: T('O dedo de Dorgh', 'Dorgh’s finger'), opcoes: [
         { id: 'contar', gesto: true, txt: T('Pôr o dedo de Dorgh no peito.', 'Put Dorgh’s finger on your chest.'), af: { dorgh: 1 }, aviso: AV.dorgh, resultado: [T('Kronk pegar o dedo de Dorgh. Pôr no peito de Kronk.', 'Kronk take Dorgh finger. Put it on Kronk chest.'), T('Dorgh contar Kronk.', 'Dorgh count Kronk.')] },
-        { id: 'sozinho', fala: true, txt: T('KRONK IR NA FRENTE. SOZINHO.', 'KRONK GO IN FRONT. ALONE.'), acredita: 1, af: { dorgh: -1 }, aviso: AV.dorgh, resultado: [T('Dorgh rir pelo nariz.', 'Dorgh laugh through nose.'), Q('dorgh', T('— Dorgh atrás de ninguém.', '— Dorgh behind nobody.'))] },
+        { id: 'sozinho', fala: true, txt: T('KRONK IR NA FRENTE. SOZINHO.', 'KRONK GO IN FRONT. ALONE.'), acredita: 1, af: { dorgh: -1 }, aviso: AV.dorgh, resultado: [T('Dorgh rir. Riso curto.', 'Dorgh laugh. Short laugh.'), Q('dorgh', T('— Dorgh atrás de ninguém.', '— Dorgh behind nobody.'))] },
         { id: 'passar', gesto: true, txt: T('Passar.', 'Walk past.'), resultado: [T('Kronk passar. Dedo de Dorgh ir pro próximo peito.', 'Kronk pass. Dorgh finger go to next chest.')] },
       ] } },
 
