@@ -245,3 +245,13 @@ Aplicado tudo de `CAP6_CLAREZA_E_MOBILE_v1_PROPOSTAS.md`, menos E1–E3. **As es
 - **O defeito:** na 5ª e na 6ª pedra, a ronda que já tinha ficado para trás iluminava o ponto de volta. Parado na 6ª pedra, o jogador era visto de novo em mais de 70% das voltas.
 - **O conserto:** as rondas e as duas últimas pedras grandes mudaram um pouco de lugar; nenhuma luz alcança o ponto de volta. Ao voltar, há 1,5 s em que Kronk não pode ser visto. O dedo ou a tecla que ficou apertada é solta, para ele não sair da pedra sozinho.
 - **Dificuldade:** igual à da 6.17 (robôs).
+
+## Versão 6.20 (31/12/2026): imagens, quadros e o prólogo
+- **Nenhuma frase mudou.** Textos, escolhas, jogos e falas dubladas são os da 6.19 (comparado por script).
+- **O prólogo (`prologo6.js`, mais um bloco no fim de `content/cap06/tema.css`):** dos 2 aos 18 a tela é estreita e o som de fundo chega abafado; a cada idade, um pouco menos. Entre uma idade e outra o sol passa uma vez por seca (um toque pula). As aberturas dizem "Prólogo" e têm uma régua de 21 riscos. Na `k8a.1` a tela fica fechada enquanto o Kronk cheira de olho fechado; no GRRUM ela se abre inteira e aparece o título. Para tirar tudo, apague a linha do `prologo6.js` no `index.html`.
+- **Sem voz antes dos 21**, por decisão do Marcelo (31/12): os testes de voz mais nova ficaram ruins.
+- **Quadros (`quadros6.js`):** 8 telas longas viraram 2 a 4 quadros, um assunto por imagem. O último quadro guarda o nome antigo da tela; o jogo salvo agora lembra o nome da página, e o salvo antigo é convertido.
+- **Quem fala:** toda fala tem nome, com uma cor por pessoa.
+- **Imagens refeitas ou novas:** ver `quadros6.js`. Os originais estão no git (commit 96ce4bb).
+- **Volta da guerra e a mãe (imagens do Marcelo, editadas):** `k8-mae-cinza`, `k8-recuo-fila`, `k8-recuo-fila-sem-dorgh` (rota em que o Dorgh morre) e `k8-recuo-volta` (recorte da mesma foto). Saíram os cortes vermelhos do Kronk, que nunca foi cortado, um clipe no cabelo e as brasas da fogueira fria. O vídeo borrado `k8-recuo.mp4` deixou de ser usado; o arquivo continua na pasta.
+- **Sons:** nove sons e duas falas (D18, D25) com volume acertado; três fundos sonoros agora têm 35 s em vez de 14.

@@ -16,7 +16,7 @@ const img = (u) => new Promise((ok, no) => { const i = new Image(); i.onload = (
 const guarda = {};
 const pega = (k, us) => (guarda[k] = guarda[k] || Promise.all(us.map(img)).catch((e) => { delete guarda[k]; throw e; }));
 const imgsFrio = () => pega('frio', [I + 'cena/hessa-fundo.webp', I + 'cena/hessa-kronk.webp', I + 'cena/hessa-lenha.webp', leve(I + 'k8-hessa-abrigo.jpg')]);
-const imgsEco = () => pega('eco', [leve(I + 'k8-ultima-noite.jpg')]);
+const imgsEco = () => { const g = ((window.__LIVRO.st.af || {}).gup || 0) >= 1; return pega(g ? 'eco' : 'eco-so', [leve(I + (g ? 'k8-ultima-noite' : 'k8-ultima-noite-so') + '.jpg')]); };   // v6.20 · o Gup só está ali para quem ficou com ele
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), suave = (x) => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
 
 // se as imagens não chegarem em 3,5 s, a página abre normalmente

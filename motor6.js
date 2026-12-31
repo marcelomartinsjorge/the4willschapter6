@@ -35,7 +35,7 @@
 })();
 // v6.12 · celular: tela estreita ou baixa recebe a versão leve (1280 px, WebP) das imagens grandes
 const TELA_PEQ = matchMedia('(max-width: 900px), (max-height: 500px)').matches;
-const LEVES = new Set(["acampamento", "capa", "codex-boca-seca", "codex-eclipse", "codex-goelas", "codex-grakh", "codex-queimados", "codex-redom-brasao", "comer-02", "comer-04", "comer-07", "comer-11", "comer-13", "comer-16", "comer-18-gup", "comer-18", "comer-gup", "comer-tigela-noite", "comer-tigela-olhos", "comer-tigela", "idade-02", "idade-07", "idade-11", "k1-festa", "k1-ghru-dorme", "k1-shaa-dorme", "k2-couro", "k3-hessa-ergue", "k3-hessa-guarda", "k3-kronk-bate-guarda", "k3-lagarto", "k3-laje-debaixo", "k3-laje", "k3-ritual", "k4-carne", "k4-magro", "k4-velho-um-braco", "k4-velho", "k5-assobio", "k5-maos-um-braco", "k5-maos", "k5-morro", "k5-volta", "k6-dorgh", "k6-goelas-tomadas", "k6-parede", "k7-crias", "k7-gup", "k7-roda", "k7-velho-cospe", "k7-velho", "k8-acordar", "k8-agua-boa", "k8-agua-ruim", "k8-caca", "k8-conselho", "k8-dorgh-conta", "k8-dorgh", "k8-dunas", "k8-figado", "k8-fogueiras", "k8-gup-dente", "k8-gup", "k8-hessa-abrigo", "k8-hessa-sombra", "k8-hessa", "k8-ikk-argila", "k8-ikk", "k8-leito", "k8-maca-hessa", "k8-mao-hessa", "k8-noite", "k8-pao", "k8-patrulha", "k8-pintura", "k8-pira", "k8-poco", "k8-posto", "k8-rangido", "k8-recuo", "k8-ritual", "k8-ultima-noite", "k8r-carne-comer", "k8r-carne-fogo", "k8r-carne-rasgar", "k8v-corte-graxa", "k8v-corte", "simon"]);
+const LEVES = new Set(["k8-recuo-volta", "k8-mae-cinza", "k8-recuo-fila", "k8-recuo-fila-sem-dorgh", "acampamento", "capa", "codex-boca-seca", "codex-eclipse", "codex-goelas", "codex-grakh", "codex-queimados", "codex-redom-brasao", "comer-02", "comer-04", "comer-07", "comer-11", "comer-13", "comer-16", "comer-18", "comer-18-gup", "comer-gup", "comer-tigela", "comer-tigela-noite", "comer-tigela-olhos", "idade-02", "idade-07", "idade-11", "k1-festa", "k1-ghru-dorme", "k1-shaa-dorme", "k2-couro", "k2-couro-fresta", "k2-couro-rostos", "k3-hessa-braco", "k3-hessa-ergue", "k3-hessa-guarda", "k3-kronk-bate-guarda", "k3-lagarto", "k3-laje", "k3-laje-debaixo", "k3-ritual", "k3-ritual-hessa", "k4-carne", "k4-carne-mao", "k4-magro", "k4-velho", "k4-velho-um-braco", "k5-assobio", "k5-maos", "k5-maos-um-braco", "k5-morro", "k5-morro-costas", "k5-morro-longe", "k5-volta", "k6-corrida", "k6-dorgh", "k6-escudos", "k6-goelas-poco", "k6-goelas-tomadas", "k6-maquinas", "k6-parede", "k7-crias", "k7-gup", "k7-roda", "k7-roda-velhos", "k7-velho", "k7-velho-cospe", "k7-velho-perto", "k7-velho-um-braco-perto", "k8-acordar", "k8-agua-boa", "k8-agua-ruim", "k8-caca", "k8-conselho", "k8-despertar", "k8-dorgh", "k8-dorgh-conta", "k8-dunas", "k8-figado", "k8-figado-perto", "k8-fogueiras", "k8-fogueiras-poucas", "k8-gup", "k8-gup-dente", "k8-gup-rosto", "k8-hessa", "k8-hessa-abrigo", "k8-hessa-dois", "k8-hessa-rosto", "k8-hessa-so", "k8-hessa-sombra", "k8-ikk", "k8-ikk-argila", "k8-ikk-maos", "k8-leito", "k8-maca-hessa", "k8-mae-cinza-longe", "k8-mao-hessa", "k8-mao-hessa-vazia", "k8-noite", "k8-pao", "k8-pao-roda", "k8-patrulha", "k8-pintura", "k8-pintura-bando", "k8-pintura-so", "k8-pira", "k8-poco", "k8-posto", "k8-rangido", "k8-recuo", "k8-ritual", "k8-ultima-manha", "k8-ultima-manha-so", "k8-ultima-noite", "k8-ultima-noite-so", "k8r-carne-comer", "k8r-carne-fogo", "k8r-carne-rasgar", "k8v-corte", "k8v-corte-graxa", "simon"]);
 const leve = (u) => { if (!TELA_PEQ || !u) return u; const m = /^assets\/images\/([^/]+)\.jpg$/.exec(u); return m && LEVES.has(m[1]) ? 'assets/images/m/' + m[1] + '.webp' : u; };
 window.AQV_LEVE = leve;
 const L = window.LIVRO, CFG = window.CHAPTER_CONFIG || {}, CODEX = CFG.codex || {}, ZONES = Object.assign({}, CFG.zones || {}, L.zonas || {});
@@ -44,6 +44,7 @@ const $ = (s, r = document) => r.querySelector(s);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const H264 = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"');
 const vsrc = (u) => (H264 || !/\.mp4$/.test(u) ? u : u.replace(/\.mp4$/, '.webm'));
+const P = L.paginas;
 const SAVE_KEY = 'livro_' + L.id;
 let LANG = 'en'; try { LANG = localStorage.getItem('livro_lang') || 'en'; } catch (e) {}
 const EN = window.LIVRO_EN || {};
@@ -56,11 +57,10 @@ const BOT = () => !!window.__JOGO_BOT;
 const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => { const r = (Math.random() * 16) | 0; return (c === 'x' ? r : (r & 3) | 8).toString(16); }));
 const novoEstado = () => ({ i: 0, fome: 0, af: { hessa: 0, velho: 0, dorgh: 0, ikk: 0, gup: 0 }, acredita: 0, f: {}, escolhas: {}, feitos: {}, jogos: {}, nariz: [], sessao: uuid() });
 let st = novoEstado();
-const salvar = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); } catch (e) {} };
-const carregar = () => { try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); return j && j.sessao ? j : null; } catch (e) { return null; } };
+const salvar = () => { if (P[st.i]) st.pid = P[st.i].id; try { localStorage.setItem(SAVE_KEY, JSON.stringify(st)); } catch (e) {} };
+const carregar = () => { try { const j = JSON.parse(localStorage.getItem(SAVE_KEY)); if (!j || !j.sessao) return null; const id = j.pid || (L.ordemV619 || [])[j.i], k = P.findIndex((p) => p.id === id); if (k >= 0) j.i = k; return j; } catch (e) { return null; } };
 let ANTES = {}; try { ANTES = JSON.parse(localStorage.getItem('aqv_estado') || '{}') || {}; } catch (e) {}
 window.AQV_ANTES = ANTES;
-const P = L.paginas;
 const visivel = (p) => !p.se || p.se(st);
 const idxVis = (from, dir) => { let i = from + dir; while (i >= 0 && i < P.length && !visivel(P[i])) i += dir; return i; };
 
@@ -71,7 +71,7 @@ const A = {
   init() {
     if (this.ctx || !AC) return; this.ctx = new AC();
     this.master = this.ctx.createGain(); this.master.connect(this.ctx.destination);
-    this.bed = this.ctx.createGain(); this.bed.connect(this.master);
+    this.bed = this.ctx.createGain(); this.abafa = this.ctx.createBiquadFilter(); this.abafa.type = 'lowpass'; this.abafa.frequency.value = 20000; this.abafa.Q.value = .4; this.bed.connect(this.abafa); this.abafa.connect(this.master);
     this.fx = this.ctx.createGain(); this.fx.gain.value = .85; this.fx.connect(this.master);
     const n = this.ctx.createBuffer(1, this.ctx.sampleRate * 2, this.ctx.sampleRate), d = n.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = n;
@@ -155,7 +155,7 @@ const A = {
 const bgWrap = $('#bg');
 let bgKey = '';
 // foco próprio para o celular em pé: onde está o assunto de cada imagem (0 a 1)
-const RETRATO = {"k4-velho": 0.55, "k4-velho-um-braco": 0.55, "capa": 0.3, "idade-02": 0.25, "comer-02": 0.25, "k3-laje": 0.27, "k3-lagarto": 0.32, "k3-ritual": 0.46, "k4-magro": 0.35, "k4-carne": 0.8, "comer-11": 0.25, "k5-morro": 0.35, "k5-assobio": 0.35, "k5-volta": 0.16, "k6-dorgh": 0.68, "k7-gup": 0.4, "k7-velho": 0.58, "k7-velho-cospe": 0.68, "comer-18-gup": 0.38, "k8-acordar": 0.32, "k8-gup": 0.25, "k8-poco": 0.45, "k8-hessa-sombra": 0.68, "k8-hessa-abrigo": 0.6, "k8-dunas": 0.72, "k8-caca": 0.7, "k8-figado": 0.33, "k8-ikk": 0.36, "k8-dorgh": 0.36, "k8-ritual": 0.44, "k8-conselho": 0.58, "k8-noite": 0.4, "k8-agua-boa": 0.34, "k8-posto": 0.62, "k8-pao": 0.68, "k8-pira": 0.28, "k8-ikk-argila": 0.33, "k8-dorgh-conta": 0.35, "k8-maca-hessa": 0.3, "k8-pintura": 0.57, "k8-rangido": 0.24, "k8-recuo": 0.58, "k8v-corte": 0.42, "k8-ultima-noite": 0.42, "k8-mao-hessa": 0.45, "k1-shaa-dorme": 0.32, "k1-ghru-dorme": 0.65, "k8r-carne-comer": 0.8};
+const RETRATO = {"k2-couro-fresta": 0.8, "k2-couro-rostos": 0.4, "k3-hessa-guarda": 0.84, "k3-hessa-braco": 0.55, "k3-ritual-hessa": 0.5, "k4-carne-mao": 0.45, "k5-morro-longe": 0.5, "k5-morro-costas": 0.5, "k6-maquinas": 0.38, "k6-escudos": 0.4, "k6-corrida": 0.6, "k6-goelas-poco": 0.5, "k7-roda-velhos": 0.45, "k7-velho-perto": 0.45, "k7-velho-um-braco-perto": 0.45, "k8-despertar": 0.6, "k8-hessa-so": 0.74, "k8-hessa-rosto": 0.4, "k8-hessa-dois": 0.45, "k8-ikk-maos": 0.45, "k8-pao-roda": 0.55, "k8-recuo-volta": 0.7, "k8-recuo-fila": 0.68, "k8-recuo-fila-sem-dorgh": 0.66, "k8-gup-rosto": 0.5, "k8-pintura-so": 0.57, "k8-pintura-bando": 0.4, "k8-mae-cinza": 0.7, "k8-mae-cinza-longe": 0.43, "k8-fogueiras-poucas": 0.5, "k8-figado-perto": 0.5, "k8-ultima-noite-so": 0.36, "k8-ultima-noite": 0.47, "k8-ultima-manha": 0.47, "k8-ultima-manha-so": 0.36, "k8-mao-hessa-vazia": 0.45, "k8r-carne-fogo": 0.6, "k8r-carne-rasgar": 0.65, "k4-velho": 0.55, "k4-velho-um-braco": 0.55, "capa": 0.3, "idade-02": 0.25, "comer-02": 0.25, "k3-laje": 0.27, "k3-lagarto": 0.32, "k3-ritual": 0.46, "k4-magro": 0.35, "k4-carne": 0.8, "comer-11": 0.25, "k5-morro": 0.35, "k5-assobio": 0.35, "k5-volta": 0.16, "k6-dorgh": 0.68, "k7-gup": 0.4, "k7-velho": 0.58, "k7-velho-cospe": 0.68, "comer-18-gup": 0.38, "k8-acordar": 0.32, "k8-gup": 0.25, "k8-poco": 0.45, "k8-hessa-sombra": 0.68, "k8-hessa-abrigo": 0.6, "k8-dunas": 0.72, "k8-caca": 0.7, "k8-figado": 0.33, "k8-ikk": 0.36, "k8-dorgh": 0.36, "k8-ritual": 0.44, "k8-conselho": 0.58, "k8-noite": 0.4, "k8-agua-boa": 0.34, "k8-posto": 0.62, "k8-pao": 0.68, "k8-pira": 0.28, "k8-ikk-argila": 0.33, "k8-dorgh-conta": 0.35, "k8-maca-hessa": 0.3, "k8-pintura": 0.57, "k8-rangido": 0.24, "k8-recuo": 0.58, "k8v-corte": 0.42, "k8-ultima-noite": 0.42, "k8-mao-hessa": 0.45, "k1-shaa-dorme": 0.32, "k1-ghru-dorme": 0.65, "k8r-carne-comer": 0.8};
 const focoDe = (f) => { const base = f.foco || '50% 40%'; if (innerHeight <= innerWidth) return base; const n = ((f.img || '') + '').split('/').pop().replace('.jpg', ''), c = RETRATO[n]; if (c == null) return base; const fr = Math.min(.95, (innerWidth / (innerHeight * .62)) / 1.785); return Math.round(100 * Math.max(0, Math.min(1, (c - fr / 2) / (1 - fr)))) + '% ' + (base.split(' ')[1] || '40%'); };
 const resolveFundo = (p) => (st.fundoPag && st.fundoPag[p.id]) || (typeof p.fundo === 'function' ? p.fundo(st) : p.fundo);
 function setFundo(f) {
@@ -164,6 +164,7 @@ function setFundo(f) {
   layer.className = 'bgl kb-' + (f.kb || 'in') + (f.tint ? ' tint-' + f.tint : '');
   layer.style.setProperty('--dim', f.dim != null ? f.dim : .5);
   layer._f = f; layer.style.setProperty('--foco', focoDe(f));
+  if (f.dx) { layer.classList.add('desloca'); layer.style.setProperty('--dx', f.dx + 'vw'); const at = document.createElement('div'); at.className = 'atras'; at.style.backgroundImage = `url("${leve(f.img)}")`; layer.appendChild(at); }
   if (f.filtro) layer.style.setProperty('--filtro', f.filtro);
   if (f.video || f.clip) {
     const v = document.createElement('video'); v.src = vsrc(f.video || f.clip); v.muted = true; v.loop = !f.umaVez; v.playsInline = true; v.setAttribute('playsinline', ''); v.autoplay = true;
@@ -176,7 +177,7 @@ function setFundo(f) {
     c.style.webkitMaskImage = c.style.maskImage = `url("${f.mascara}")`; layer.appendChild(c);
   }
   bgWrap.appendChild(layer);
-  document.body.classList.toggle('lado-dir', f.lado === 'dir');
+  document.body.classList.toggle('lado-dir', f.lado === 'dir'); document.body.classList.toggle('caixa-alta', !!f.alto);
   Clima.set(f.clima || null);
   requestAnimationFrame(() => requestAnimationFrame(() => layer.classList.add('on')));
   const olds = [...bgWrap.children].filter((c) => c !== layer);
@@ -465,7 +466,7 @@ const itensDe = (objs, base = 0) => objs.map((o, k) => [o.voz ? { voz: o.voz, p:
 function pHTML(p, extra = '') {
   let quem = '';
   if (p.charCodeAt(0) === 1) { const k = p.indexOf('\u0002'), f = L.falante && L.falante(p.slice(1, k), st); p = p.slice(k + 1);
-    if (f) quem = `<span class="quem">${f.rosto ? rostoHTML('assets/images/rostos/' + f.rosto + '.jpg', 'rosto qm') : ''}<b>${esc(f.nome)}</b></span>`; }
+    if (f) quem = `<span class="quem"${f.cor ? ` style="--qc:${f.cor}"` : ''}>${f.rosto ? rostoHTML('assets/images/rostos/' + f.rosto + '.jpg', 'rosto qm') : ''}<b>${esc(tr(f.nome))}</b></span>`; }
   // v6.10 · H5: as mãos da contagem; T8: a língua dos homens, que o Kronk ouve como som
   let maos = 0; const mi = p.indexOf('\u0005'); if (mi >= 0) { maos = +p.slice(mi + 1) || 0; p = p.slice(0, mi); }
   let hom = null; if (p.charCodeAt(0) === 3) { const k = p.indexOf('\u0004'); hom = p.slice(1, k).split('|').map((w) => w.toLowerCase()); p = p.slice(k + 1); }
@@ -495,6 +496,7 @@ const tocaItem = (it) => {
   if (it.cheiro) return cheiro(it.cheiro, it.modo);
   if (it.sente) return sente(it.sente);
   if (it.cala != null) return A.cala(it.cala);
+  if (it.faz) return it.faz(A, st);
   if (!A.ctx || !A.on) return;
   if (it.voz) A.narrate(vozUrl(typeof it.voz === 'function' ? it.voz(st) : it.voz), null, true); else if (it.fn) it.fn(A, st); else if (it.sfx) A.sfx(it.sfx, it.v != null ? it.v : .7); else if (it.s) A.once(it.s, it.v != null ? it.v : .7);
 };
@@ -568,14 +570,15 @@ function render(dir = 1) {
   Nevoa.set(p.nevoa != null ? p.nevoa : (L.nevoaDe ? L.nevoaDe(st, p) : 0));
   if (A.ctx) { A.setZone(p.zona); if (p.som && dir > 0) A.once(p.som, .55); }
   document.body.dataset.zona = p.zona || '';
-  { let k = st.i; while (k > 0 && !P[k].parte) k--; $('#parte').textContent = P[k].parte ? tr(P[k].parte) : ''; }
+  { let k = st.i; while (k > 0 && !P[k].parte) k--; $('#parte').textContent = P[k].parte ? (window.PROLOGO6 && window.PROLOGO6.idade(p) ? tr('Prólogo') + ' · ' : '') + tr(P[k].parte) : ''; }
+  if (window.PROLOGO6) window.PROLOGO6.pagina(p, st, { A, L, U, tr, later });
   const vis = P.filter(visivel), n = vis.indexOf(p) + 1; $('#pnum').textContent = `${n}`;
   $('#prog').style.setProperty('--p', (n / vis.length).toFixed(3));
   panel.classList.remove('in'); void panel.offsetWidth; panel.classList.add('in');
   panel.classList.toggle('cartao', !!p.cartao);
   if (p.cartao) {
     const c = p.cartao;
-    txt.innerHTML = `<div class="ct"><p class="ct-num">${esc(tr(c.num))}</p><h2 class="ct-nome">${esc(tr(c.nome))}</h2><span class="ct-orn">✦</span>${c.linha ? `<p class="ct-linha">${esc(tr(c.linha))}</p>` : ''}
+    txt.innerHTML = `<div class="ct">${window.PROLOGO6 ? window.PROLOGO6.cartao(p, tr) : ''}<p class="ct-num">${esc(tr(c.num))}</p><h2 class="ct-nome">${esc(tr(c.nome))}</h2><span class="ct-orn">✦</span>${c.linha ? `<p class="ct-linha">${esc(tr(c.linha))}</p>` : ''}
       ${c.epigrafe ? `<blockquote class="ct-epi"><p>${esc(tr(c.epigrafe))}</p><cite>${esc(tr(c.fonte))}</cite></blockquote>` : ''}</div>`;
   } else txt.innerHTML = paras(p.texto).map((t, k) => pHTML(t, k === 0 && p.capitular ? 'cap' : '')).join('');
   const sonsPag = (p.cartao ? [] : itensDe(resolve(p.texto))).concat((p.sons || []).filter((it) => !(it.se && !it.se(st))));
@@ -645,7 +648,7 @@ function renderGestoPagina(p, dir, sonsPag) {
     if (P[st.i] !== p) return;
     if (tipo === 'comer') {
       let mast = 0;
-      segurador({ icone: 'comer', classe: 'comer', rotulo: U('comer'), dica: U('comerDica'), dur: g.vazio ? 1.8 : 3, volta: g.vazio ? 0 : .25,
+      segurador({ icone: g.mao && g.mao(st) ? 'segurar' : 'comer', classe: 'comer', rotulo: g.mao && g.mao(st) ? tr('Segurar') : U('comer'), dica: g.mao && g.mao(st) ? tr('Segure.') : U('comerDica'), dur: g.vazio ? 1.8 : 3, volta: g.vazio ? 0 : .25,
         prog: (k, seg, dt) => {
           if (!g.vazio) {
             document.documentElement.style.setProperty('--calor', k.toFixed(3));
@@ -666,7 +669,7 @@ function renderGestoPagina(p, dir, sonsPag) {
           while (feitos < N && t >= prox) { prox += gaps[feitos]; A.respira(feitos); feitos++; const r = document.createElement('i'); r.className = 'respiro'; box.querySelector('.segura-w') && box.querySelector('.segura-w').appendChild(r); setTimeout(() => r.remove(), 1600); }
           document.body.classList.toggle('olhando-seg', seg);
         },
-        fim: () => { A.ultimoAr(); document.body.classList.remove('olhando', 'olhando-seg'); later(() => A.duck(false), 2400); later(termina, 900); } });
+        fim: () => { A.ultimoAr(); if (g.para) document.querySelectorAll('#bg video').forEach((v) => { v.dataset.para = '1'; v.pause(); }); document.body.classList.remove('olhando', 'olhando-seg'); later(() => A.duck(false), 2400); later(termina, 900); } });
     }
   }, dir >= 0 ? atraso : 0);
   return false;
@@ -785,7 +788,7 @@ let overlay = $('#mg');
 function renovaOverlay() { const n = overlay.cloneNode(false); n.className = ''; n.innerHTML = ''; overlay.replaceWith(n); overlay = n; }
 function abreOverlay(cls) { renovaOverlay(); overlay.className = 'show ' + cls; document.body.classList.add('mg-on'); fundoVideos(false); return overlay; }
 function fechaOverlay() { renovaOverlay(); document.body.classList.remove('mg-on', 'mg-fome'); if (!document.hidden) fundoVideos(true); }
-const fundoVideos = (on) => document.querySelectorAll('#bg video').forEach((v) => { if (on) v.play().catch(() => {}); else v.pause(); });
+const fundoVideos = (on) => document.querySelectorAll('#bg video').forEach((v) => { if (on && !v.dataset.para) v.play().catch(() => {}); else if (!on) v.pause(); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) { fundoVideos(false); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend().catch(() => {}); } else { if (!document.body.classList.contains('mg-on')) fundoVideos(true); if (A.ctx && A.on !== false && A.ctx.state === 'suspended') A.ctx.resume().catch(() => {}); } });
 addEventListener('resize', () => document.querySelectorAll('.bgl').forEach((l) => { if (!l._f) return; const x = focoDe(l._f); l.style.setProperty('--foco', x); const v = l.querySelector('video'); if (v) v.style.objectPosition = x; }));
 const ctxJogo = (p) => ({ lang: LANG, A, st, tr, U, p, paras, esc, linkify, vsrc, L, toast: (t) => toast(tr(t)), registrar, salvar, cheiro, mudaFome, fomeAlta, nomeCheiro, sub,
@@ -837,6 +840,7 @@ function irProxima2() {
   // v6.16 · cena viva antes da página (uma vez só, e só para quem vai em frente)
   const q = P[j], cv = window.CENA_VIVA6;
   if (q.cena && cv && !st.feitos['cv:' + q.id]) { setNext(false); A.stopNarr(); cv[q.cena]({ A, U }).then((viu) => { if (viu) st.feitos['cv:' + q.id] = 1; st.i = j; render(1); }); return; }
+  if (window.PROLOGO6 && q.cartao && !st.feitos[q.id] && window.PROLOGO6.secasAte(q)) { setNext(false); window.PROLOGO6.secas(window.PROLOGO6.secasAte(q), A).then(() => { st.i = j; render(1); }); return; }
   st.i = j; A.ctx && A.virar(); render(1);
 }
 function irAnterior() { const j = idxVis(st.i, -1); if (j < 0) return; limpaBarriga(); st.i = j; A.ctx && A.virar(); render(-1); }
@@ -1005,5 +1009,5 @@ $('#cvGo').onclick = () => comecar(false);
 $('#cvCont').onclick = () => comecar(true);
 $('#som').onclick = () => { A.init(); A.setOn(!A.on); $('#som').classList.toggle('off', !A.on); };
 fomeLoop();
-window.__LIVRO = { get st() { return st; }, set st(v) { st = v; }, render, irProxima, A, cheiro, mudaFome, ir: (id) => { st.i = P.findIndex((p) => p.id === id); render(1); } };
+window.__LIVRO = { get st() { return st; }, set st(v) { st = v; }, render, irProxima, A, cheiro, mudaFome, setFundo, ir: (id) => { st.i = P.findIndex((p) => p.id === id); render(1); } };
 })();
